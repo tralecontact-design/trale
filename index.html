@@ -424,6 +424,7 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://aihegebgwrkkjvsfnooo.supabase.co','sb_publishable_3bERpprcXKH2fiW1HkYuVg_TJtHK5CL');
 const $=id=>document.getElementById(id);
+if($('price')&&$('orderBtn')&&$('sizeStatus')){
 let selectedSize='';
 let authMode='login';
 let currentSession=null;
@@ -449,6 +450,7 @@ $('orderBtn').addEventListener('click',()=>{
   window.open('https://wa.me/525646463435?text='+encodeURIComponent(msg),'_blank','noopener');
 });
 updateOrder();
+}
 const siteHeader=$('siteHeader'),menuToggle=$('menuToggle');
 function closeMenu(){siteHeader.classList.remove('menu-open');document.body.classList.remove('menu-active');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú');const menuClose=$('menuClose');if(menuClose)menuClose.blur();}
 menuToggle.addEventListener('click',()=>{const open=!siteHeader.classList.contains('menu-open');siteHeader.classList.toggle('menu-open',open);document.body.classList.toggle('menu-active',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');});
