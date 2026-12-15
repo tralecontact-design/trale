@@ -394,7 +394,9 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
     <div class="menu-drawer-foot">BEYOND THE ORDINARY. <span>trale / 2026</span></div>
   </nav>
 </header>
-<main id="catalogo-page"><section class="catalog-intro"><h1>THE COLLECTION.</h1></section>  <section class="section product-section" id="drop-001">
+<main id="catalogo-page"><section class="catalog-intro"><div class="section-kicker"><span>trale / CATÁLOGO</span><span>DROP 001 — 2026</span></div><span class="eyebrow">LAS PIEZAS</span><h1>THE<br>COLLECTION.</h1><p>Descubre las piezas disponibles y conoce lo que viene después.</p></section>  <section class="section product-section" id="drop-001">
+    <div class="section-kicker"><span>DROP 001</span><span>FIVE PIECES / ONE FIRST RELEASE</span></div>
+    <div class="section-head"><div><span class="eyebrow">THE COLLECTION</span><h2>SELECT<br>YOUR PIECE.</h2></div><p>Una pieza disponible. Cuatro diseños que todavía no han sido revelados.</p></div>
     <div class="five-piece-grid" aria-label="Cinco prendas de trale">
       <button class="piece-tile piece-available" id="openDrop001" type="button" aria-haspopup="dialog" aria-controls="purchaseModal">
         <span class="piece-image-pair"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/frenteplayera2.jpeg" alt="unperishable tee, frente"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/playeradetras.png" alt="unperishable tee, espalda"></span>
@@ -612,43 +614,5 @@ button.piece-tile{font:inherit;cursor:pointer}
  .nav-actions{gap:8px!important}
  .home-return{font-size:7px;padding:8px 6px;letter-spacing:.06em}
  .account-button{font-size:8px!important}
-}
-</style>
-
-<style>
-/* Minimal, easy-to-scan catalog header */
-.catalog-intro{padding:22px 7vw 12px!important;background:#f7f7f5!important;color:#111!important}
-.catalog-intro h1{font-size:clamp(24px,3vw,36px)!important;line-height:1!important;letter-spacing:-.055em!important;font-weight:500!important;margin:0!important;white-space:nowrap}
-.product-section{padding:10px 7vw 44px!important}
-.product-section>.section-kicker,.product-section>.section-head{display:none!important}
-.five-piece-grid{margin-top:0!important}
-@media(max-width:600px){
- .catalog-intro{padding:18px 6vw 10px!important}
- .catalog-intro h1{font-size:25px!important}
- .product-section{padding:8px 6vw 34px!important}
-}
-</style>
-
-<style>
-/* Mobile header: keep account and currency aligned; give home its own clear row */
-.home-return-mobile{display:none}
-@media(max-width:760px){
- .site-header{padding-left:5vw!important;padding-right:5vw!important}
- .nav-main{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-width:0}
- .site-header .logo{flex:0 0 auto!important;margin-right:auto!important}
- .nav-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(6px,2vw,10px)!important;min-width:0!important;margin-left:auto!important}
- .currency-control{display:flex!important;align-items:center!important;gap:4px!important;flex:0 0 auto!important}
- .currency-switch{display:flex!important;flex-wrap:nowrap!important;white-space:nowrap!important}
- .currency-option{min-width:34px!important;padding:7px 5px!important;font-size:8px!important;line-height:1!important}
- .account-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;white-space:nowrap!important;padding:8px 9px!important;font-size:8px!important;line-height:1!important;letter-spacing:.06em!important}
- .home-return{display:none!important}
- .home-return-mobile{display:flex;align-items:center;justify-content:center;width:100%;min-height:34px;margin:0 0 9px;padding:8px 10px;border:1px solid #bcb6ac;color:#171715;font-size:8px;line-height:1;letter-spacing:.16em;text-decoration:none;white-space:nowrap}
- .home-return-mobile:hover{background:#171715;color:#f4f2ed}
-}
-@media(max-width:360px){
- .nav-actions{gap:5px!important}
- .currency-option{min-width:30px!important;padding:7px 4px!important;font-size:7px!important}
- .account-button{padding:8px 7px!important;font-size:7px!important}
- .site-header .logo{font-size:29px!important}
 }
 </style>
