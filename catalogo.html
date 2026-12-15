@@ -374,13 +374,13 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
 </style>
 </head>
 <body>
-<div class="topline">más allá de lo ordinario · drop 001</div>
 <header class="site-header" id="siteHeader">
   <div class="nav-main">
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-controls="mainMenu" aria-expanded="false"><span>MENÚ</span><i aria-hidden="true">＋</i></button>
     <a class="logo" href="index.html#inicio" aria-label="trale, inicio">trale</a>
     <div class="nav-actions">
       <div class="currency-control" aria-label="Selecciona tu moneda"><span class="currency-label">MONEDA</span><div class="currency-switch"><button class="currency-option active" type="button" data-currency="MXN" aria-pressed="true">MXN</button><button class="currency-option" type="button" data-currency="USD" aria-pressed="false">USD</button></div></div>
+      <a class="home-return" href="index.html#inicio" aria-label="Volver al inicio">← VOLVER AL INICIO</a>
       <button class="account-button" id="accountBtn" type="button">MI CUENTA</button>
     </div>
   </div>
@@ -579,3 +579,40 @@ button.piece-tile{font:inherit;cursor:pointer}
 <script>
 (()=>{const modal=document.getElementById('purchaseModal'),open=document.getElementById('openDrop001'),close=document.getElementById('closePurchase');if(!modal||!open||!close)return;const show=()=>{modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus()};const hide=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';open.focus()};open.addEventListener('click',show);close.addEventListener('click',hide);modal.addEventListener('click',e=>{if(e.target===modal)hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))hide()});})();
 </script>
+
+<style>
+/* Compact catalog first screen */
+.topline,.editorial-strip,.ticker,.lookbook-section .section-kicker{display:none!important}
+.catalog-intro{padding:18px 7vw 4px!important}
+.catalog-intro .section-kicker{display:none!important}
+.catalog-intro .eyebrow{display:block;margin:0 0 5px}
+.catalog-intro h1{font-size:clamp(34px,4.1vw,54px)!important;line-height:.92!important;margin:5px 0 7px!important;letter-spacing:-.075em!important}
+.catalog-intro p{font-size:11px!important;line-height:1.45!important;margin:0!important;max-width:520px}
+.product-section{padding:12px 7vw 42px!important}
+.product-section>.section-kicker{padding-bottom:8px!important;margin:0!important}
+.product-section .section-head{margin:9px 0 14px!important;align-items:center!important}
+.product-section .section-head h2{font-size:clamp(24px,2.8vw,34px)!important;line-height:.95!important;margin:4px 0 0!important}
+.product-section .section-head .eyebrow{font-size:8px!important}
+.product-section .section-head p{font-size:10px!important;line-height:1.4!important;max-width:240px!important;margin:0!important}
+.five-piece-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}
+.piece-image-pair{aspect-ratio:1/1!important}
+.piece-caption{padding:8px 0 2px!important}
+.home-return{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 12px;border:1px solid var(--beige);color:var(--white);font-size:9px;letter-spacing:.13em;text-decoration:none}
+.home-return:hover{background:var(--beige);color:#111}
+@media(max-width:900px){
+ .five-piece-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 9px!important}
+ .home-return{font-size:8px;padding:9px 8px}
+}
+@media(max-width:600px){
+ .catalog-intro{padding:14px 6vw 4px!important}
+ .catalog-intro h1{font-size:36px!important}
+ .product-section{padding:10px 6vw 34px!important}
+ .product-section .section-head{display:flex!important;gap:10px!important}
+ .product-section .section-head h2{font-size:24px!important}
+ .product-section .section-head p{max-width:150px!important;font-size:9px!important}
+ .five-piece-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 9px!important}
+ .nav-actions{gap:8px!important}
+ .home-return{font-size:7px;padding:8px 6px;letter-spacing:.06em}
+ .account-button{font-size:8px!important}
+}
+</style>
