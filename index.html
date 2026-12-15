@@ -534,3 +534,24 @@ supabase.auth.onAuthStateChange((_event,session)=>{
 <style>
 .topline,.editorial-strip,.ticker,.lookbook-section .section-kicker{display:none!important}
 </style>
+
+<style>
+/* Mobile header alignment */
+@media(max-width:760px){
+ .site-header{padding-left:5vw!important;padding-right:5vw!important}
+ .nav-main{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-width:0}
+ .site-header .logo{flex:0 0 auto!important;margin-right:auto!important}
+ .nav-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(6px,2.2vw,12px)!important;min-width:0!important;margin-left:auto!important}
+ .currency-control{display:flex!important;align-items:center!important;gap:4px!important;flex:0 0 auto!important}
+ .currency-switch{display:flex!important;flex-wrap:nowrap!important;white-space:nowrap!important}
+ .currency-option{min-width:34px!important;padding:7px 5px!important;font-size:8px!important;line-height:1!important}
+ .account-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;white-space:nowrap!important;padding:8px 9px!important;font-size:8px!important;line-height:1!important;letter-spacing:.06em!important}
+ .menu-toggle{flex:0 0 34px!important;width:34px!important;min-width:34px!important}
+}
+@media(max-width:360px){
+ .nav-actions{gap:5px!important}
+ .currency-option{min-width:30px!important;padding:7px 4px!important;font-size:7px!important}
+ .account-button{padding:8px 7px!important;font-size:7px!important}
+ .site-header .logo{font-size:29px!important}
+}
+</style>
