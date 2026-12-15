@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>trale — beyond the ordinary</title>
 <meta name="description" content="trale. DROP 001 — unperishable tee.">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#080808">\n<meta name="trale-preview-version" content="2026-12-15-r4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080808'/%3E%3Ctext x='50%25' y='55%25' font-family='Arial' font-size='43' font-weight='900' text-anchor='middle' fill='white'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,91 @@ let selectedSize='';
 let authMode='login';
 let currentSession=null;
 const priceMXN=549;
-function money(){return $('currency').value==='USD'?'≈ $'+(priceMXN/18).toFixed(2)+' USD':'$549 MXN'}
+const usdFormatter=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function money(){return $('currency').value==='USD'?usdFormatter.format(priceMXN/18)+' USD':'
+function updateOrder(){
+  $('price').textContent=money();
+  $('orderBtn').disabled=!selectedSize;
+  $('orderBtn').innerHTML=selectedSize?'pedir por WhatsApp <b>↗</b>':'elige una talla primero <b>↗</b>';
+  $('sizeStatus').textContent=selectedSize?'Talla seleccionada: '+selectedSize+'.':'Selecciona una talla para continuar.';
+}
+document.querySelectorAll('.size').forEach(btn=>btn.addEventListener('click',()=>{
+  selectedSize=btn.dataset.size;
+  document.querySelectorAll('.size').forEach(b=>b.classList.toggle('active',b===btn));
+  updateOrder();
+}));
+$('currency').addEventListener('change',updateOrder);
+$('orderBtn').addEventListener('click',()=>{
+  if(!selectedSize){$('sizeStatus').textContent='Primero selecciona una talla.';return}
+  const msg='Hola, trale. Quiero pedir la unperishable tee del DROP 001. Talla: '+selectedSize+'. Precio mostrado: '+money()+'.';
+  window.open('https://wa.me/525646463435?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+updateOrder();
+$('newsletterForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!$('newsletterConsent').checked)return;
+  const email=$('newsletterEmail').value.trim().toLowerCase();
+  $('newsletterStatus').textContent='Guardando tu registro…';
+  const {error}=await supabase.from('marketing_subscribers').insert({email,consent:true,source:'website'});
+  if(error){$('newsletterStatus').textContent=error.code==='23505'?'Este correo ya está registrado. ¡Gracias!':'No pudimos completar el registro. Inténtalo de nuevo en un momento.';return}
+  $('newsletterStatus').textContent='¡Gracias! Tu correo quedó registrado.';
+  $('newsletterForm').reset();
+});
+function setMode(mode){
+  authMode=mode;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===mode));
+  $('authName').hidden=mode!=='signup';
+  $('authName').required=mode==='signup';
+  $('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
+  $('authSubmit').innerHTML=(mode==='signup'?'crear cuenta':'iniciar sesión')+' <b>↗</b>';
+  $('authStatus').textContent='';
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.tab)));
+function showAccount(){
+  $('accountModal').classList.add('open');
+  if(currentSession?.user){
+    $('accountTitle').textContent='tu cuenta.';
+    $('accountIntro').textContent='Sesión iniciada como '+(currentSession.user.email||'cliente trale')+'.';
+    $('authForm').hidden=true;$('signOutBtn').hidden=false;$('authStatus').textContent='Tu sesión está activa.';
+  }else{
+    $('accountTitle').textContent='tu espacio.';
+    $('accountIntro').textContent='Crea una cuenta o inicia sesión para acceder a tu perfil.';
+    $('authForm').hidden=false;$('signOutBtn').hidden=true;$('authStatus').textContent='';
+  }
+}
+$('accountBtn').addEventListener('click',showAccount);
+$('closeModal').addEventListener('click',()=>$('accountModal').classList.remove('open'));
+$('accountModal').addEventListener('click',e=>{if(e.target===$('accountModal'))$('accountModal').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('accountModal').classList.remove('open')});
+$('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value;
+  $('authStatus').textContent='Procesando…';$('authSubmit').disabled=true;
+  let result;
+  if(authMode==='signup'){
+    result=await supabase.auth.signUp({email,password,options:{emailRedirectTo:'https://tralecontact-design.github.io/trale/preview.html',data:{display_name:$('authName').value.trim()}}});
+    if(!result.error&&result.data.user)$('authStatus').textContent=result.data.session?'Tu cuenta está lista.':'Revisa tu correo para confirmar tu cuenta y después inicia sesión.';
+  }else{
+    result=await supabase.auth.signInWithPassword({email,password});
+    if(!result.error&&result.data.user)$('authStatus').textContent='Sesión iniciada. ¡Bienvenido a trale!';
+  }
+  if(result?.error)$('authStatus').textContent='No se pudo completar: '+result.error.message;
+  $('authSubmit').disabled=false;
+});
+$('signOutBtn').addEventListener('click',async()=>{
+  const {error}=await supabase.auth.signOut();
+  if(error){$('authStatus').textContent='No se pudo cerrar sesión.';return}
+  $('authStatus').textContent='Sesión cerrada.';$('authForm').hidden=false;$('signOutBtn').hidden=true;
+});
+supabase.auth.getSession().then(({data})=>{currentSession=data.session;if(currentSession?.user)$('accountBtn').textContent='mi cuenta ✓'});
+supabase.auth.onAuthStateChange((_event,session)=>{
+  currentSession=session;
+  $('accountBtn').textContent=session?.user?'mi cuenta ✓':'mi cuenta ↗';
+  if($('accountModal').classList.contains('open'))showAccount();
+});
+</script>
+</body>
+</html>+priceMXN.toLocaleString('es-MX')+' MXN'}
 function updateOrder(){
   $('price').textContent=money();
   $('orderBtn').disabled=!selectedSize;
