@@ -6,7 +6,7 @@
 <title>trale — beyond the ordinary</title>
 <meta name="description" content="trale. DROP 001 — unperishable tee.">
 <meta name="theme-color" content="#080808">
-<meta name="trale-preview-version" content="2026-12-15-minimal-hamburger-r7">
+<meta name="trale-preview-version" content="2026-12-15-editorial-storefront-r8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080808'/%3E%3Ctext x='50%25' y='55%25' font-family='Arial' font-size='43' font-weight='900' text-anchor='middle' fill='white'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,16 +28,121 @@
 /* Minimal header refinement */
 .site-header{padding:0 5vw}.nav-main{min-height:76px;gap:18px}.site-header .logo{font-size:34px}.nav-actions{gap:18px}.currency-control{gap:9px;flex-direction:row;align-items:center}.currency-label{font-size:8px;letter-spacing:.16em}.currency-switch{border-radius:2px}.currency-option{min-width:42px;padding:7px 9px}.account-button{padding:10px 14px}.menu-toggle{display:none;width:38px;height:38px;padding:9px;border:1px solid #514b43;background:transparent;color:var(--white);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}.menu-toggle span{display:block;width:17px;height:1px;background:var(--white);transition:transform .2s,opacity .2s}.site-header .navlinks{min-height:42px;gap:32px}
 @media(max-width:760px){.site-header{padding:0 5vw}.nav-main{min-height:68px;gap:8px}.site-header .logo{font-size:31px}.nav-actions{gap:9px}.currency-control{gap:5px}.currency-label{display:none}.currency-option{min-width:37px;padding:7px 7px;font-size:9px}.account-button{padding:9px 10px;font-size:9px;letter-spacing:.08em}.menu-toggle{display:flex;flex:0 0 36px;width:36px;height:36px}.site-header .navlinks{display:none;min-height:0;padding:8px 0 18px;align-items:stretch;justify-content:flex-start;flex-direction:column;gap:0;overflow:visible;white-space:normal;border-top:1px solid #292622}.site-header .navlinks a{display:block;padding:15px 2px;font-size:11px;letter-spacing:.18em;border-bottom:1px solid #292622}.site-header.menu-open .navlinks{display:flex}.site-header.menu-open .menu-toggle span:first-child{transform:translateY(6px) rotate(45deg)}.site-header.menu-open .menu-toggle span:nth-child(2){opacity:0}.site-header.menu-open .menu-toggle span:last-child{transform:translateY(-6px) rotate(-45deg)}.site-header.menu-open .menu-toggle{border-color:var(--beige)}.hero-copy{padding-top:64px}}
+
+/* TRale editorial storefront redesign — visual layer only */
+:root{--black:#11110f;--white:#f4f2ed;--beige:#c9bda9;--muted:#77736d;--line:#d8d4cc}
+html{scroll-padding-top:112px}
+body{background:#f4f2ed;color:#151513}
+.topline{background:#171715;color:#e8e3da;padding:10px 12px;font-size:9px;letter-spacing:.24em}
+.site-header{background:#f4f2ed;color:#151513;border-bottom:1px solid #dedbd4;box-shadow:0 2px 12px #00000005}
+.site-header .logo{color:#111;font-size:36px;letter-spacing:-.105em}
+.site-header .navlinks{color:#34332f}
+.site-header .navlinks a:hover{color:#8b795f}
+.currency-label{color:#77736d}
+.currency-switch{border-color:#bcb6ac}
+.currency-option{color:#555047}
+.currency-option.active{background:#171715;color:#f4f2ed}
+.account-button{border-color:#a9a297;color:#171715}
+.account-button:hover{background:#171715;color:#f4f2ed}
+.menu-toggle{border-color:#bcb6ac}
+.menu-toggle span{background:#171715}
+@media(max-width:760px){.site-header .navlinks{background:#f4f2ed;border-top-color:#dedbd4}.site-header .navlinks a{border-bottom-color:#dedbd4;color:#262521}.site-header.menu-open .menu-toggle{border-color:#8d806d}}
+.hero.campaign-hero{position:relative;display:block;height:min(790px,calc(100vh - 115px));min-height:590px;max-height:850px;background:#242321;overflow:hidden;border:0}
+.campaign-hero .hero-image{position:absolute;inset:0;background:#242321}
+.campaign-hero .hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,.3) 42%,rgba(0,0,0,.02) 100%),linear-gradient(0deg,rgba(0,0,0,.2),transparent 40%)}
+.campaign-hero .hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 32%;filter:brightness(.9);transform:scale(1.015)}
+.campaign-hero .hero-copy{position:absolute;z-index:1;left:0;bottom:10%;width:min(760px,72%);padding:0 0 0 8vw;display:block;color:#fff}
+.campaign-hero .eyebrow{color:#e0d5c2;font-size:10px;letter-spacing:.28em}
+.campaign-hero h1{font-size:clamp(58px,8.2vw,116px);letter-spacing:-.085em;line-height:.86;margin:24px 0 18px;color:#fff}
+.campaign-hero .tagline{font-family:'DM Sans',sans-serif;font-style:normal;font-size:13px;letter-spacing:.23em;text-transform:uppercase;color:#e2d7c5}
+.campaign-hero .hero-copy p{color:#f0eee9;max-width:390px;margin:17px 0 25px;font-size:13px}
+.campaign-hero .cta{border-color:#f4f2ed;color:#fff;background:transparent}
+.campaign-hero .cta:hover{background:#f4f2ed;color:#111}
+.hero-index{position:absolute;z-index:2;right:5vw;bottom:34px;color:#f2eee7;font-size:9px;letter-spacing:.2em}
+.ticker{display:flex;justify-content:space-around;gap:20px;background:#e8e4dc;color:#282722;padding:18px 5vw;font-size:9px;letter-spacing:.22em;border-bottom:1px solid #d9d4cb}
+.ticker span{padding:0;white-space:nowrap}
+.section{padding:105px 7vw;background:#f4f2ed;color:#171715}
+.section-head{align-items:flex-end;margin-bottom:48px}
+.section-head h2{font-size:clamp(44px,6vw,76px);font-weight:500;letter-spacing:-.075em}
+.section-head p{color:#77736d}
+.eyebrow,.product-copy .label{color:#897a65}
+.catalog-grid{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:6vw}
+.product-photo{gap:10px;background:transparent}
+.product-photo img{background:#e7e3dc;aspect-ratio:4/5;object-fit:cover}
+.product-copy{padding:25px 3vw 25px 0}
+.product-copy h3{font-size:clamp(42px,5vw,68px);font-weight:500;letter-spacing:-.075em}
+.product-copy p{color:#6f6b65}
+.price{font-size:18px;color:#171715}
+.size-label{color:#77736d}
+.size{border-color:#bcb6ac;color:#171715;background:transparent}
+.size.active,.size:hover{background:#171715;border-color:#171715;color:#fff}
+.product-copy .cta{background:#171715;color:#f4f2ed;border-color:#171715}
+.product-copy .cta:hover:not(:disabled){background:#897a65;border-color:#897a65;color:#fff}
+.status{color:#74654f}
+.gallery{grid-template-columns:1.12fr .88fr;gap:12px}
+.gallery img{background:#e7e3dc;min-height:500px;max-height:760px;object-fit:cover}
+.manifest{background:#e6e0d5;color:#171715;padding:105px 9vw}
+.manifest .eyebrow{color:#756954}
+.manifest h2{font-weight:500}
+.manifest p{color:#49463f}
+.signup{background:#171715;color:#f4f2ed;border-color:#393833;padding:92px 7vw}
+.signup .eyebrow{color:#c9bda9}
+.signup h2{font-weight:500}
+.signup p{color:#b5b0a7}
+.signup-form{border-color:#bdb4a5}
+.signup-form input{color:#fff}
+.signup-form input::placeholder{color:#aaa49a}
+.signup-form button{color:#e0d3bf}
+.consent{color:#aaa49a}
+.contact{background:#f4f2ed;color:#171715}
+.contact p{color:#77736d}
+.social{color:#75654e}
+footer{background:#171715;color:#aaa49a}
+footer .logo{color:#f4f2ed}
+.modal-card{background:#f4f2ed;color:#171715;border-color:#c9c2b6}
+.modal-card p{color:#706b63}
+.close{color:#171715}
+.tabs{border-color:#d4cec4}
+.tabs button{color:#77736d}
+.tabs button.active{color:#74634d;border-color:#74634d}
+.field{background:#fff;color:#171715;border-color:#d1cbc1}
+.field:focus{border-color:#897a65}
+.modal-card .cta{background:#171715;color:#f4f2ed;border-color:#171715}
+.modal-status{color:#74634d}
+@media(max-width:760px){
+ .hero.campaign-hero{height:calc(100svh - 120px);min-height:590px;max-height:780px}
+ .campaign-hero .hero-image img{object-position:56% center}
+ .campaign-hero .hero-image:after{background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.3) 48%,rgba(0,0,0,.05) 100%)}
+ .campaign-hero .hero-copy{left:0;bottom:10%;width:100%;padding:0 7vw}
+ .campaign-hero h1{font-size:clamp(48px,12.5vw,78px);line-height:.9;margin:19px 0 15px;letter-spacing:-.075em}
+ .campaign-hero .hero-copy p{font-size:12px;max-width:300px;margin:14px 0 22px}
+ .campaign-hero .tagline{font-size:11px}
+ .hero-index{right:7vw;bottom:22px;font-size:8px}
+ .ticker{justify-content:flex-start;overflow:hidden;gap:28px;padding:16px 6vw;font-size:8px}
+ .section{padding:72px 6vw}
+ .section-head{margin-bottom:30px}
+ .catalog-grid{grid-template-columns:1fr;gap:30px}
+ .product-photo{gap:5px}
+ .product-photo img{aspect-ratio:3/4}
+ .product-copy{padding:5px 1vw 0}
+ .gallery{grid-template-columns:1fr;gap:8px}
+ .gallery img{min-height:0;max-height:none;aspect-ratio:4/5}
+ .manifest{padding:76px 8vw;gap:18px}
+ .signup{padding:72px 7vw}
+ .contact{padding:72px 7vw}
+ footer{background:#171715}
+}
+
 </style>
 </head>
 <body>
 <div class="topline">más allá de lo ordinario · drop 001</div>
 <header class="site-header" id="siteHeader"><div class="nav-main"><a class="logo" href="#inicio" aria-label="trale, inicio">trale</a><div class="nav-actions"><div class="currency-control" aria-label="Selecciona tu moneda"><span class="currency-label">MONEDA</span><div class="currency-switch"><button class="currency-option active" type="button" data-currency="MXN" aria-pressed="true">MXN</button><button class="currency-option" type="button" data-currency="USD" aria-pressed="false">USD</button></div></div><button class="account-button" id="accountBtn" type="button">MI CUENTA</button><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-controls="mainMenu" aria-expanded="false"><span></span><span></span><span></span></button></div></div><nav class="navlinks" id="mainMenu" aria-label="Navegación principal"><a href="#catalogo">catálogo</a><a href="#lookbook">lookbook</a><a href="#marca">la marca</a><a href="#contacto">contacto</a></nav></header>
 <main id="inicio">
-<section class="hero"><div class="hero-copy"><span class="eyebrow">independent clothing label · méxico</span><h1>trale</h1><div class="tagline">beyond the ordinary.</div><p>Prendas con intención. Una identidad que no necesita seguir el ritmo de nadie. Descubre el primer lanzamiento.</p><a class="cta" href="#catalogo">explorar catálogo <b>→</b></a></div><div class="hero-image"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/modelohombre.jpeg" alt="modelo usando trale"></div></section>
-<div class="ticker"><span>trale · beyond the ordinary · unperishable · drop 001 ·</span><span>trale · beyond the ordinary · unperishable · drop 001 ·</span></div>
+<section class="hero campaign-hero"><div class="hero-image"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/modelohombre.jpeg" alt="modelo usando trale"></div><div class="hero-copy"><span class="eyebrow">trale · drop 001</span><h1>UNPERISHABLE<br>STATE OF MIND.</h1><div class="tagline">beyond the ordinary.</div><p>Una primera pieza. Una identidad propia. Descubre el DROP 001.</p><a class="cta" href="#catalogo">descubrir drop 001 <b>→</b></a></div><div class="hero-index">001 — 001 / TRale COLLECTION</div></section>
+<div class="ticker"><span>DROP 001</span><span>UNPERISHABLE TEE</span><span>BEYOND THE ORDINARY</span><span>DROP 001</span></div>
 <section class="section" id="catalogo"><div class="section-head"><div><span class="eyebrow">01 / piezas disponibles</span><h2>catálogo.</h2></div><p>Descubre las piezas de trale. Nuevos lanzamientos se sumarán aquí.</p></div><div class="catalog-grid"><div class="product-photo"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/frenteplayera2.jpeg" alt="unperishable tee — frente"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/playeradetras.png" alt="unperishable tee — espalda"></div><div class="product-copy"><span class="label">drop 001 · pieza 001</span><h3>unperishable<br>tee.</h3><p>La primera pieza de trale. Elige tu talla y continúa tu pedido directamente por WhatsApp.</p><div class="price" id="price">$549 MXN</div><div class="size-label">elige tu talla</div><div class="sizes" role="group" aria-label="Selecciona tu talla"><button class="size" type="button" data-size="S">S</button><button class="size" type="button" data-size="M">M</button><button class="size" type="button" data-size="L">L</button><button class="size" type="button" data-size="XL">XL</button></div><button class="cta" id="orderBtn" type="button" disabled>elige una talla primero <b>→</b></button><div class="status" id="sizeStatus" role="status" aria-live="polite">Selecciona una talla para continuar.</div></div></div></section>
-<section class="section" id="lookbook"><div class="section-head"><div><span class="eyebrow">02 / editorial</span><h2>the people.<br>the pieces.</h2></div><p>La prenda en movimiento. La identidad fuera del estudio.</p></div><div class="gallery"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/modelojoven.png" alt="modelo trale"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/modelomujer.jpeg" alt="modelo trale"></div></section>
+<section class="section" id="lookbook"><div class="section-head"><div><span class="eyebrow">02 / editorial</span><h2>the people.<br>the pieces.</h2></div><p>La prenda en movimiento. La identidad fuera del estudio.</p></div><div class="gallery"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/modelomujer.jpeg" alt="modelo usando trale"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/modelojoven.png" alt="modelo usando trale"></div></section>
 <section class="manifest" id="marca"><div><span class="eyebrow">03 / manifiesto trale</span><h2>más allá<br>de lo ordinario.</h2></div><p>trale nace para quienes construyen su propio camino. No se trata de llamar la atención, sino de tener una identidad que se reconoce sin pedir permiso. Cada drop es una nueva expresión de esa idea.</p></section>
 <section class="signup" id="novedades"><div><span class="eyebrow">04 / acceso a lo que sigue</span><h2>be first.<br>stay trale.</h2><p>Deja tu correo si quieres recibir noticias de próximos drops y lanzamientos.</p></div><div><form id="newsletterForm"><div class="signup-form"><input id="newsletterEmail" type="email" autocomplete="email" placeholder="tu correo electrónico" required><button type="submit">registrarme →</button></div><label class="consent"><input id="newsletterConsent" type="checkbox" required><span>Acepto recibir correos de trale sobre próximos lanzamientos. Puedo darme de baja cuando quiera.</span></label><div class="status" id="newsletterStatus" role="status" aria-live="polite"></div></form></div></section>
 <section class="contact" id="contacto"><span class="eyebrow">05 / mantente cerca</span><h2>stay trale.</h2><p>Para dudas sobre la pieza, tallas o próximos lanzamientos.</p><div class="social"><a href="https://www.instagram.com/trale.official/" target="_blank" rel="noopener noreferrer">instagram →</a><a href="mailto:trale.contact@gmail.com?subject=Contacto%20trale">correo →</a><a href="https://wa.me/525646463435" target="_blank" rel="noopener noreferrer">whatsapp →</a></div></section>
