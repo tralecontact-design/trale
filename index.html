@@ -348,6 +348,10 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
  .upcoming-card-meta{font-size:7px;letter-spacing:.1em}
 }
 
+
+/* Ajustes responsive y flechas dibujadas por CSS */
+.site-header .navlinks>a:after{content:"";width:7px;height:7px;border-top:1px solid #999;border-right:1px solid #999;transform:rotate(45deg);margin-left:auto;flex:0 0 7px}
+@media(max-width:760px){.site-header .navlinks{top:68px;bottom:0;height:auto;max-height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;width:min(88vw,420px);padding:24px 7vw;background:#f7f7f5}.site-header.menu-open:after{top:68px;bottom:0}.site-header.menu-open:before{inset:68px 0 0}body.menu-active{overflow:hidden;touch-action:pan-y}.campaign-hero{margin:0!important;border:0!important}.campaign-hero .hero-image{inset:0!important;height:100%!important;overflow:hidden;background:#222}.campaign-hero .hero-image img{display:block!important;width:100%!important;height:100%!important;min-height:100%!important;object-fit:cover!important;object-position:56% center!important}.hero-bottom-note{bottom:18px}}
 </style>
 </head>
 <body>
@@ -363,7 +367,7 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
   </div>
   <nav class="navlinks" id="mainMenu" aria-label="Navegación principal">
     <div class="menu-drawer-top"><span>EXPLORA TRALE</span><button type="button" class="menu-close" id="menuClose" aria-label="Cerrar menú">CERRAR <b>×</b></button></div>
-    <a href="#catalogo"><span>01</span> DROP 001</a>
+    <a href="catalogo.html"><span>01</span> CATÁLOGO</a>
     <a href="#lookbook"><span>02</span> LOOKBOOK</a>
     <a href="#marca"><span>03</span> LA MARCA</a>
     <a href="#novedades"><span>04</span> NOVEDADES</a>
@@ -378,76 +382,13 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
       <span class="eyebrow">DROP 001 — PRIMERA EDICIÓN</span>
       <h1>BEYOND<br>THE ORDINARY.</h1>
       <p>Una pieza. Una identidad. El comienzo de algo que permanece.</p>
-      <a class="cta" href="#catalogo">DESCUBRIR DROP 001</a>
+      <a class="cta" href="catalogo.html">DESCUBRIR CATÁLOGO</a>
     </div>
     <div class="hero-side-note">TRale / EST. 2026</div>
     <div class="hero-bottom-note"><span>01 / 01</span><span>UNPERISHABLE TEE</span><span>DESLIZA PARA EXPLORAR ↓</span></div>
   </section>
 
   <div class="editorial-strip"><span>TRale</span><span>DROP 001</span><span>UNPERISHABLE TEE</span><span>BEYOND THE ORDINARY</span></div>
-
-  <section class="section product-section" id="catalogo">
-    <div class="section-kicker"><span>01 — LA COLECCIÓN</span><span>DROP 001 / 2026</span></div>
-    <div class="section-head"><div><span class="eyebrow">UNA PIEZA. SIN EXCESOS.</span><h2>THE FIRST<br>EDITION.</h2></div><p>Conoce la primera pieza de trale. Un diseño para llevar tu identidad a tu manera.</p></div>
-    <div class="catalog-grid">
-      <div class="product-photo">
-        <figure class="product-shot product-shot-front"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/frenteplayera2.jpeg" alt="unperishable tee — vista frontal"><figcaption>VISTA 01 / FRENTE</figcaption></figure>
-        <figure class="product-shot product-shot-back"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/playeradetras.png" alt="unperishable tee — vista posterior"><figcaption>VISTA 02 / ESPALDA</figcaption></figure>
-      </div>
-      <div class="product-copy">
-        <span class="label">DROP 001 · PIEZA 001</span>
-        <h3>UNPERISHABLE<br>TEE.</h3>
-        <p>La primera pieza de trale. Elige tu talla y continúa tu pedido directamente por WhatsApp.</p>
-        <div class="product-meta"><span>PRECIO</span><strong class="price" id="price">$549 MXN</strong></div>
-        <div class="size-label">SELECCIONA TU TALLA</div>
-        <div class="sizes" role="group" aria-label="Selecciona tu talla"><button class="size" type="button" data-size="S">S</button><button class="size" type="button" data-size="M">M</button><button class="size" type="button" data-size="L">L</button><button class="size" type="button" data-size="XL">XL</button></div>
-        <button class="cta" id="orderBtn" type="button" disabled>SELECCIONA UNA TALLA</button>
-        <div class="status" id="sizeStatus" role="status" aria-live="polite">Selecciona una talla para continuar.</div>
-        <div class="product-footnote">TRale / UNPERISHABLE TEE / 001</div>
-      </div>
-    </div>
-
-    <div class="upcoming-drops" id="upcoming-drops">
-      <div class="upcoming-head">
-        <div><span class="eyebrow">EN DESARROLLO / 2026</span><h3>THE NEXT CHAPTER.</h3></div>
-        <p>Cuatro nuevas piezas. Los detalles se revelarán próximamente.</p>
-      </div>
-      <div class="upcoming-grid" aria-label="Próximos lanzamientos de trale">
-        <article class="upcoming-card">
-          <div class="upcoming-visual">
-            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-28-10.jpg.jpeg" alt="" loading="lazy">
-            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-28-11.jpg.jpeg" alt="" loading="lazy">
-            <div class="upcoming-veil"><span class="upcoming-lock" aria-hidden="true">⌑</span><strong>PRÓXIMAMENTE</strong></div>
-          </div>
-          <div class="upcoming-card-meta"><span>DROP 002</span><span>EN RESERVA</span></div>
-        </article>
-        <article class="upcoming-card">
-          <div class="upcoming-visual">
-            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-28-57.jpg.jpeg" alt="" loading="lazy">
-            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-28-56.jpg.jpeg" alt="" loading="lazy">
-            <div class="upcoming-veil"><span class="upcoming-lock" aria-hidden="true">⌑</span><strong>PRÓXIMAMENTE</strong></div>
-          </div>
-          <div class="upcoming-card-meta"><span>DROP 003</span><span>EN RESERVA</span></div>
-        </article>
-        <article class="upcoming-card">
-          <div class="upcoming-visual">
-            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-29-15.jpg.jpeg" alt="" loading="lazy">
-            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-29-16%202.jpg.jpeg" alt="" loading="lazy">
-            <div class="upcoming-veil"><span class="upcoming-lock" aria-hidden="true">⌑</span><strong>PRÓXIMAMENTE</strong></div>
-          </div>
-          <div class="upcoming-card-meta"><span>DROP 004</span><span>EN RESERVA</span></div>
-        </article>
-        <article class="upcoming-card">
-          <div class="upcoming-visual">
-            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/WhatsApp%20Image%202026-12-15%20at%204.06.17%20PM.jpeg" alt="" loading="lazy">
-            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/WhatsApp%20Image%202026-12-15%20at%204.06.17%20PM%20(1).jpeg" alt="" loading="lazy">
-            <div class="upcoming-veil"><span class="upcoming-lock" aria-hidden="true">⌑</span><strong>PRÓXIMAMENTE</strong></div>
-          </div>
-          <div class="upcoming-card-meta"><span>DROP 005</span><span>EN RESERVA</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <section class="lookbook-section" id="lookbook">
     <div class="section-kicker"><span>02 — CAMPAÑA</span><span>THE PEOPLE / THE PIECES</span></div>
@@ -509,8 +450,8 @@ $('orderBtn').addEventListener('click',()=>{
 });
 updateOrder();
 const siteHeader=$('siteHeader'),menuToggle=$('menuToggle');
-function closeMenu(){siteHeader.classList.remove('menu-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú');const menuClose=$('menuClose');if(menuClose)menuClose.blur();}
-menuToggle.addEventListener('click',()=>{const open=!siteHeader.classList.contains('menu-open');siteHeader.classList.toggle('menu-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');});
+function closeMenu(){siteHeader.classList.remove('menu-open');document.body.classList.remove('menu-active');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Abrir menú');const menuClose=$('menuClose');if(menuClose)menuClose.blur();}
+menuToggle.addEventListener('click',()=>{const open=!siteHeader.classList.contains('menu-open');siteHeader.classList.toggle('menu-open',open);document.body.classList.toggle('menu-active',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');});
 document.querySelectorAll('#mainMenu a').forEach(link=>link.addEventListener('click',closeMenu));
 $('menuClose')?.addEventListener('click',closeMenu);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
