@@ -29,7 +29,7 @@
 .site-header{padding:0 5vw}.nav-main{min-height:76px;gap:18px}.site-header .logo{font-size:34px}.nav-actions{gap:18px}.currency-control{gap:9px;flex-direction:row;align-items:center}.currency-label{font-size:8px;letter-spacing:.16em}.currency-switch{border-radius:2px}.currency-option{min-width:42px;padding:7px 9px}.account-button{padding:10px 14px}.menu-toggle{display:none;width:38px;height:38px;padding:9px;border:1px solid #514b43;background:transparent;color:var(--white);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}.menu-toggle span{display:block;width:17px;height:1px;background:var(--white);transition:transform .2s,opacity .2s}.site-header .navlinks{min-height:42px;gap:32px}
 @media(max-width:760px){.site-header{padding:0 5vw}.nav-main{min-height:68px;gap:8px}.site-header .logo{font-size:31px}.nav-actions{gap:9px}.currency-control{gap:5px}.currency-label{display:none}.currency-option{min-width:37px;padding:7px 7px;font-size:9px}.account-button{padding:9px 10px;font-size:9px;letter-spacing:.08em}.menu-toggle{display:flex;flex:0 0 36px;width:36px;height:36px}.site-header .navlinks{display:none;min-height:0;padding:8px 0 18px;align-items:stretch;justify-content:flex-start;flex-direction:column;gap:0;overflow:visible;white-space:normal;border-top:1px solid #292622}.site-header .navlinks a{display:block;padding:15px 2px;font-size:11px;letter-spacing:.18em;border-bottom:1px solid #292622}.site-header.menu-open .navlinks{display:flex}.site-header.menu-open .menu-toggle span:first-child{transform:translateY(6px) rotate(45deg)}.site-header.menu-open .menu-toggle span:nth-child(2){opacity:0}.site-header.menu-open .menu-toggle span:last-child{transform:translateY(-6px) rotate(-45deg)}.site-header.menu-open .menu-toggle{border-color:var(--beige)}.hero-copy{padding-top:64px}}
 
-/* TRale editorial storefront redesign — visual layer only */
+/* trale editorial storefront redesign — visual layer only */
 :root{--black:#11110f;--white:#f4f2ed;--beige:#c9bda9;--muted:#77736d;--line:#d8d4cc}
 html{scroll-padding-top:112px}
 body{background:#f4f2ed;color:#151513}
@@ -372,7 +372,7 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
     <a href="#marca"><span>03</span> LA MARCA</a>
     <a href="#novedades"><span>04</span> NOVEDADES</a>
     <a href="#contacto"><span>05</span> CONTACTO</a>
-    <div class="menu-drawer-foot">BEYOND THE ORDINARY. <span>TRale / 2026</span></div>
+    <div class="menu-drawer-foot">BEYOND THE ORDINARY. <span>trale / 2026</span></div>
   </nav>
 </header>
 <main id="inicio">
@@ -384,18 +384,17 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
       <p>Una pieza. Una identidad. El comienzo de algo que permanece.</p>
       <a class="cta" href="catalogo.html">DESCUBRIR CATÁLOGO</a>
     </div>
-    <div class="hero-side-note">TRale / EST. 2026</div>
-    <div class="hero-bottom-note"><span>01 / 01</span><span>UNPERISHABLE TEE</span><span>DESLIZA PARA EXPLORAR ↓</span></div>
   </section>
 
-  <div class="editorial-strip"><span>TRale</span><span>DROP 001</span><span>UNPERISHABLE TEE</span><span>BEYOND THE ORDINARY</span></div>
-
   <section class="lookbook-section" id="lookbook">
-    <div class="section-kicker"><span>02 — CAMPAÑA</span><span>THE PEOPLE / THE PIECES</span></div>
-    <div class="lookbook-heading"><span class="eyebrow">TRale LOOKBOOK</span><h2>WORN<br>YOUR WAY.</h2><p>La pieza cobra vida fuera del estudio.</p></div>
+    <div class="lookbook-heading"><span class="eyebrow">trale LOOKBOOK</span><h2>WORN<br>YOUR WAY.</h2><p>La pieza cobra vida fuera del estudio.</p></div>
     <div class="gallery">
-      <figure class="lookbook-frame lookbook-frame-one"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/modelomujer.jpeg" alt="Modelo usando trale"><figcaption>TRale / 001 — A</figcaption></figure>
-      <figure class="lookbook-frame lookbook-frame-two"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/modelojoven.png" alt="Modelo usando trale"><figcaption>TRale / 001 — B</figcaption></figure>
+      <figure class="lookbook-frame lookbook-frame-one"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/modelomujer.jpeg" alt="Modelo usando trale"><figcaption>trale / 001 — A</figcaption></figure>
+      <figure class="lookbook-frame lookbook-frame-two"><img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/modelojoven.png" alt="Modelo usando trale"><figcaption>trale / 001 — B</figcaption></figure>
+    </div>
+    <div class="lookbook-purchase">
+      <p>¿Te gustó cómo se ve?</p>
+      <a class="cta" href="catalogo.html#drop-001">DESCUBRE LA PIEZA <b>→</b></a>
     </div>
   </section>
 
@@ -522,3 +521,13 @@ supabase.auth.onAuthStateChange((_event,session)=>{
 </script>
 </body>
 </html>
+
+<style>
+/* Lookbook purchase link + clean campaign layout */
+.hero-side-note,.hero-bottom-note,.editorial-strip{display:none!important}
+.lookbook-purchase{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:34px 0 0;padding-top:22px;border-top:1px solid var(--rule)}
+.lookbook-purchase p{margin:0;font-size:clamp(18px,2.3vw,25px);letter-spacing:-.04em;font-weight:500}
+.lookbook-purchase .cta{background:#111;color:#fff;border:1px solid #111;min-width:220px}
+.lookbook-purchase .cta:hover{background:#8b795f;color:#fff;border-color:#8b795f}
+@media(max-width:760px){.lookbook-purchase{align-items:flex-start;flex-direction:column;gap:16px;margin-top:24px}.lookbook-purchase .cta{width:100%;justify-content:space-between}}
+</style>
