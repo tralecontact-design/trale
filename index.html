@@ -50,7 +50,7 @@ body{background:#f4f2ed;color:#151513}
 .hero.campaign-hero{position:relative;display:block;height:min(790px,calc(100vh - 115px));min-height:590px;max-height:850px;background:#242321;overflow:hidden;border:0}
 .campaign-hero .hero-image{position:absolute;inset:0;background:#242321}
 .campaign-hero .hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,.3) 42%,rgba(0,0,0,.02) 100%),linear-gradient(0deg,rgba(0,0,0,.2),transparent 40%)}
-.campaign-hero .hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 32%;filter:brightness(.9);transform:scale(1.015)}
+.campaign-hero .hero-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 32%;filter:brightness(.9);transform:scale(1.015)}
 .campaign-hero .hero-copy{position:absolute;z-index:1;left:0;bottom:10%;width:min(760px,72%);padding:0 0 0 8vw;display:block;color:#fff}
 .campaign-hero .eyebrow{color:#e0d5c2;font-size:10px;letter-spacing:.28em}
 .campaign-hero h1{font-size:clamp(58px,8.2vw,116px);letter-spacing:-.085em;line-height:.86;margin:24px 0 18px;color:#fff}
@@ -162,7 +162,7 @@ body{background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-s
 .menu-close b{font-size:18px;margin-left:8px;font-weight:400}
 .site-header .navlinks>a{display:flex;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid #deded9;color:#111;font-size:clamp(20px,3vw,28px);font-weight:700;letter-spacing:-.045em}
 .site-header .navlinks>a span{font-size:9px;font-weight:400;letter-spacing:.12em;color:#999}
-.site-header .navlinks>a b{margin-left:auto;font-size:15px;font-weight:400}
+.site-header .navlinks>a:after{content:"";width:7px;height:7px;border-top:1px solid #999;border-right:1px solid #999;transform:rotate(45deg);margin-left:auto;flex:0 0 7px}
 .site-header .navlinks>a:hover{color:#8b7c68}
 .menu-drawer-foot{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;color:#777;font-size:8px;letter-spacing:.17em}
 .site-header.menu-open:before{content:"";position:fixed;z-index:-1;inset:82px 0 0;background:#0005;pointer-events:none}
@@ -338,11 +338,11 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
   </div>
   <nav class="navlinks" id="mainMenu" aria-label="Navegación principal">
     <div class="menu-drawer-top"><span>EXPLORA TRALE</span><button type="button" class="menu-close" id="menuClose" aria-label="Cerrar menú">CERRAR <b>×</b></button></div>
-    <a href="#catalogo"><span>01</span> DROP 001 <b>↗</b></a>
-    <a href="#lookbook"><span>02</span> LOOKBOOK <b>↗</b></a>
-    <a href="#marca"><span>03</span> LA MARCA <b>↗</b></a>
-    <a href="#novedades"><span>04</span> NOVEDADES <b>↗</b></a>
-    <a href="#contacto"><span>05</span> CONTACTO <b>↗</b></a>
+    <a href="#catalogo"><span>01</span> DROP 001</a>
+    <a href="#lookbook"><span>02</span> LOOKBOOK</a>
+    <a href="#marca"><span>03</span> LA MARCA</a>
+    <a href="#novedades"><span>04</span> NOVEDADES</a>
+    <a href="#contacto"><span>05</span> CONTACTO</a>
     <div class="menu-drawer-foot">BEYOND THE ORDINARY. <span>TRale / 2026</span></div>
   </nav>
 </header>
@@ -353,7 +353,7 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
       <span class="eyebrow">DROP 001 — PRIMERA EDICIÓN</span>
       <h1>BEYOND<br>THE ORDINARY.</h1>
       <p>Una pieza. Una identidad. El comienzo de algo que permanece.</p>
-      <a class="cta" href="#catalogo">DESCUBRIR DROP 001 <b>↗</b></a>
+      <a class="cta" href="#catalogo">DESCUBRIR DROP 001</a>
     </div>
     <div class="hero-side-note">TRale / EST. 2026</div>
     <div class="hero-bottom-note"><span>01 / 01</span><span>UNPERISHABLE TEE</span><span>DESLIZA PARA EXPLORAR ↓</span></div>
@@ -376,7 +376,7 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
         <div class="product-meta"><span>PRECIO</span><strong class="price" id="price">$549 MXN</strong></div>
         <div class="size-label">SELECCIONA TU TALLA</div>
         <div class="sizes" role="group" aria-label="Selecciona tu talla"><button class="size" type="button" data-size="S">S</button><button class="size" type="button" data-size="M">M</button><button class="size" type="button" data-size="L">L</button><button class="size" type="button" data-size="XL">XL</button></div>
-        <button class="cta" id="orderBtn" type="button" disabled>SELECCIONA UNA TALLA <b>↗</b></button>
+        <button class="cta" id="orderBtn" type="button" disabled>SELECCIONA UNA TALLA</button>
         <div class="status" id="sizeStatus" role="status" aria-live="polite">Selecciona una talla para continuar.</div>
         <div class="product-footnote">TRale / UNPERISHABLE TEE / 001</div>
       </div>
@@ -397,13 +397,13 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
     <span class="eyebrow">NO SEGUIR. DEFINIR.</span>
     <h2>BEYOND<br>THE ORDINARY<span>.</span></h2>
     <p>trale nace para quienes construyen su propio camino. No se trata de llamar la atención, sino de tener una identidad que se reconoce sin pedir permiso. Cada drop es una nueva expresión de esa idea.</p>
-    <a class="text-link" href="#contacto">CONOCE TRALE <b>↗</b></a>
+    <a class="text-link" href="#contacto">CONOCE TRALE</a>
   </section>
 
   <section class="signup" id="novedades">
     <div class="signup-index">04 / ACCESO</div>
     <div class="signup-copy"><span class="eyebrow">MANTENTE CERCA</span><h2>THE NEXT<br>DROP STARTS HERE.</h2><p>Deja tu correo para recibir noticias de próximos drops y lanzamientos.</p></div>
-    <div class="signup-form-wrap"><form id="newsletterForm"><div class="signup-form"><input id="newsletterEmail" type="email" autocomplete="email" placeholder="TU CORREO ELECTRÓNICO" required><button type="submit" aria-label="Registrarme">UNIRME <b>↗</b></button></div><label class="consent"><input id="newsletterConsent" type="checkbox" required><span>Acepto recibir correos de trale sobre próximos lanzamientos. Puedo darme de baja cuando quiera.</span></label><div class="status" id="newsletterStatus" role="status" aria-live="polite"></div></form></div>
+    <div class="signup-form-wrap"><form id="newsletterForm"><div class="signup-form"><input id="newsletterEmail" type="email" autocomplete="email" placeholder="TU CORREO ELECTRÓNICO" required><button type="submit" aria-label="Registrarme">UNIRME</button></div><label class="consent"><input id="newsletterConsent" type="checkbox" required><span>Acepto recibir correos de trale sobre próximos lanzamientos. Puedo darme de baja cuando quiera.</span></label><div class="status" id="newsletterStatus" role="status" aria-live="polite"></div></form></div>
   </section>
 
   <section class="contact" id="contacto">
