@@ -422,10 +422,10 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://aihegebgwrkkjvsfnooo.supabase.co','sb_publishable_3bERpprcXKH2fiW1HkYuVg_TJtHK5CL');
 const $=id=>document.getElementById(id);
-if($('price')&&$('orderBtn')&&$('sizeStatus')){
-let selectedSize='';
 let authMode='login';
 let currentSession=null;
+if($('price')&&$('orderBtn')&&$('sizeStatus')){
+let selectedSize='';
 const priceMXN=549;
 const usdFormatter=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 let currentCurrency='MXN';
