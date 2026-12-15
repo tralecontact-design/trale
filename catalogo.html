@@ -628,3 +628,27 @@ button.piece-tile{font:inherit;cursor:pointer}
  .product-section{padding:8px 6vw 34px!important}
 }
 </style>
+
+<style>
+/* Mobile header: keep account and currency aligned; give home its own clear row */
+.home-return-mobile{display:none}
+@media(max-width:760px){
+ .site-header{padding-left:5vw!important;padding-right:5vw!important}
+ .nav-main{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-width:0}
+ .site-header .logo{flex:0 0 auto!important;margin-right:auto!important}
+ .nav-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(6px,2vw,10px)!important;min-width:0!important;margin-left:auto!important}
+ .currency-control{display:flex!important;align-items:center!important;gap:4px!important;flex:0 0 auto!important}
+ .currency-switch{display:flex!important;flex-wrap:nowrap!important;white-space:nowrap!important}
+ .currency-option{min-width:34px!important;padding:7px 5px!important;font-size:8px!important;line-height:1!important}
+ .account-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;white-space:nowrap!important;padding:8px 9px!important;font-size:8px!important;line-height:1!important;letter-spacing:.06em!important}
+ .home-return{display:none!important}
+ .home-return-mobile{display:flex;align-items:center;justify-content:center;width:100%;min-height:34px;margin:0 0 9px;padding:8px 10px;border:1px solid #bcb6ac;color:#171715;font-size:8px;line-height:1;letter-spacing:.16em;text-decoration:none;white-space:nowrap}
+ .home-return-mobile:hover{background:#171715;color:#f4f2ed}
+}
+@media(max-width:360px){
+ .nav-actions{gap:5px!important}
+ .currency-option{min-width:30px!important;padding:7px 4px!important;font-size:7px!important}
+ .account-button{padding:8px 7px!important;font-size:7px!important}
+ .site-header .logo{font-size:29px!important}
+}
+</style>
