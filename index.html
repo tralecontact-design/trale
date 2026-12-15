@@ -323,6 +323,31 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
 .site-header.menu-open:after{content:"";position:fixed;z-index:30;top:82px;right:0;bottom:0;left:0;background:rgba(0,0,0,.48);pointer-events:none}
 .site-header.menu-open .navlinks{z-index:31}
 @media(max-width:760px){.site-header.menu-open:after{top:66px}}
+
+/* Upcoming drops — locked previews */
+.upcoming-drops{margin-top:92px;padding-top:34px;border-top:1px solid #d8d4cc}
+.upcoming-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.upcoming-head h3{margin:10px 0 0;font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-.07em}
+.upcoming-head p{max-width:230px;margin:0;color:#777;font-size:11px;line-height:1.7}
+.upcoming-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.upcoming-card{min-width:0}
+.upcoming-visual{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;overflow:hidden;background:#e8e5df;aspect-ratio:4/5}
+.upcoming-visual img{width:100%;height:100%;min-width:0;object-fit:cover;filter:blur(13px);transform:scale(1.12);opacity:.78}
+.upcoming-veil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(17,17,15,.25);color:#fff;text-align:center}
+.upcoming-lock{width:34px;height:34px;border:1px solid #ffffffb5;border-radius:50%;display:grid;place-items:center;font-size:14px}
+.upcoming-veil strong{font-size:9px;letter-spacing:.2em;font-weight:600}
+.upcoming-card-meta{display:flex;justify-content:space-between;gap:8px;padding-top:12px;font-size:8px;letter-spacing:.15em;color:#555}
+.upcoming-card-meta span:last-child{color:#999}
+@media(max-width:760px){
+ .upcoming-drops{margin-top:66px;padding-top:26px}
+ .upcoming-head{display:block;margin-bottom:22px}
+ .upcoming-head p{margin-top:12px}
+ .upcoming-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 9px}
+ .upcoming-visual{aspect-ratio:3/4}
+ .upcoming-visual img{filter:blur(11px)}
+ .upcoming-card-meta{font-size:7px;letter-spacing:.1em}
+}
+
 </style>
 </head>
 <body>
@@ -379,6 +404,47 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
         <button class="cta" id="orderBtn" type="button" disabled>SELECCIONA UNA TALLA</button>
         <div class="status" id="sizeStatus" role="status" aria-live="polite">Selecciona una talla para continuar.</div>
         <div class="product-footnote">TRale / UNPERISHABLE TEE / 001</div>
+      </div>
+    </div>
+
+    <div class="upcoming-drops" id="upcoming-drops">
+      <div class="upcoming-head">
+        <div><span class="eyebrow">EN DESARROLLO / 2026</span><h3>THE NEXT CHAPTER.</h3></div>
+        <p>Cuatro nuevas piezas. Los detalles se revelarán próximamente.</p>
+      </div>
+      <div class="upcoming-grid" aria-label="Próximos lanzamientos de trale">
+        <article class="upcoming-card">
+          <div class="upcoming-visual">
+            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-28-10.jpg.jpeg" alt="" loading="lazy">
+            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-28-11.jpg.jpeg" alt="" loading="lazy">
+            <div class="upcoming-veil"><span class="upcoming-lock" aria-hidden="true">⌑</span><strong>PRÓXIMAMENTE</strong></div>
+          </div>
+          <div class="upcoming-card-meta"><span>DROP 002</span><span>EN RESERVA</span></div>
+        </article>
+        <article class="upcoming-card">
+          <div class="upcoming-visual">
+            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-28-57.jpg.jpeg" alt="" loading="lazy">
+            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-28-56.jpg.jpeg" alt="" loading="lazy">
+            <div class="upcoming-veil"><span class="upcoming-lock" aria-hidden="true">⌑</span><strong>PRÓXIMAMENTE</strong></div>
+          </div>
+          <div class="upcoming-card-meta"><span>DROP 003</span><span>EN RESERVA</span></div>
+        </article>
+        <article class="upcoming-card">
+          <div class="upcoming-visual">
+            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-29-15.jpg.jpeg" alt="" loading="lazy">
+            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/PHOTO-2026-12-14-21-29-16%202.jpg.jpeg" alt="" loading="lazy">
+            <div class="upcoming-veil"><span class="upcoming-lock" aria-hidden="true">⌑</span><strong>PRÓXIMAMENTE</strong></div>
+          </div>
+          <div class="upcoming-card-meta"><span>DROP 004</span><span>EN RESERVA</span></div>
+        </article>
+        <article class="upcoming-card">
+          <div class="upcoming-visual">
+            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/WhatsApp%20Image%202026-12-15%20at%204.06.17%20PM.jpeg" alt="" loading="lazy">
+            <img src="https://raw.githubusercontent.com/tralecontact-design/trale/main/WhatsApp%20Image%202026-12-15%20at%204.06.17%20PM%20(1).jpeg" alt="" loading="lazy">
+            <div class="upcoming-veil"><span class="upcoming-lock" aria-hidden="true">⌑</span><strong>PRÓXIMAMENTE</strong></div>
+          </div>
+          <div class="upcoming-card-meta"><span>DROP 005</span><span>EN RESERVA</span></div>
+        </article>
       </div>
     </div>
   </section>
