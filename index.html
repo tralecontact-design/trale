@@ -585,7 +585,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   var drSizes=$('drSizes');
   SIZES.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s;b.addEventListener('click',function(){
     drSize=s;[].forEach.call(drSizes.children,function(c){c.classList.toggle('on',c===b)});
-    $('drOrder').textContent='Comprar talla '+s';$('drMsg').textContent='';
+    $('drOrder').textContent='Comprar talla '+s;$('drMsg').textContent='';
   });drSizes.appendChild(b)});
   $('drOrder').addEventListener('click',function(){
     if(!drSize){$('drMsg').textContent='Primero elige una talla.';return}
