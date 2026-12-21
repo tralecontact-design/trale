@@ -422,6 +422,56 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   <a class="more" href="#drops" id="drMore">Ver todas las piezas</a>
 </aside>
 
+
+<!-- Checkout Mercado Pago -->
+<style>
+.checkout{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:80}
+.checkout.open{display:flex}
+.checkout-card{width:min(480px,100%);max-height:92svh;overflow:auto;background:var(--bone);color:var(--ink);padding:clamp(22px,5vw,34px);position:relative}
+.checkout-card h2{font-size:clamp(36px,8vw,54px);font-weight:900;letter-spacing:-.085em;line-height:.9;margin:12px 0}
+.checkout-card p{font-size:13px;line-height:1.65;color:#58534b}
+.checkout-x{position:absolute;right:18px;top:14px;font-size:27px}
+.checkout-form{display:flex;flex-direction:column;gap:11px;margin-top:20px}
+.checkout-form label{font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.checkout-form input,.checkout-form select{width:100%;margin-top:7px;background:#fff;color:var(--ink);border:1px solid #cfc8bb;padding:13px;font:inherit;font-size:14px}
+.checkout-form .btn{width:100%;background:var(--ink);color:var(--bone);border-color:var(--ink);margin-top:5px}
+.checkout-form .btn:hover:not(:disabled){background:var(--red);border-color:var(--red);color:#fff}
+.checkout-total{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #cfc8bb;padding-top:14px;font-size:13px}
+.checkout-status{font-size:12px;line-height:1.5;color:#58534b;min-height:18px}
+.checkout-note{font-size:11px!important;margin-top:8px}
+</style>
+<div class="checkout" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="checkout-card">
+    <button class="checkout-x" id="checkoutClose" type="button" aria-label="Cerrar">×</button>
+    <span class="eyebrow" style="color:#58534b">trale / checkout</span>
+    <h2 id="checkoutTitle">Tu pieza.<br>Tu elección.</h2>
+    <p>Unperishable Tee · Drop 001 · $549 MXN</p>
+    <form class="checkout-form" id="checkoutForm">
+      <label>Talla
+        <select id="checkoutSize" required>
+          <option value="">Selecciona tu talla</option>
+          <option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+        </select>
+      </label>
+      <label>Correo electrónico
+        <input id="checkoutEmail" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+      </label>
+      <label>Zona de envío
+        <select id="checkoutZone" required>
+          <option value="local">Tuxtla Gutiérrez / San Cristóbal — Gratis</option>
+          <option value="national">Resto de México — $149 MXN</option>
+        </select>
+      </label>
+      <div class="checkout-total"><span>Playera</span><strong>$549 MXN</strong></div>
+      <div class="checkout-total" style="border-top:0;padding-top:0"><span>Envío</span><strong id="checkoutShipping">Gratis</strong></div>
+      <div class="checkout-total" style="font-size:16px"><strong>Total</strong><strong id="checkoutTotal">$549 MXN</strong></div>
+      <button class="btn" id="checkoutSubmit" type="submit">Continuar a Mercado Pago →</button>
+      <div class="checkout-status" id="checkoutStatus" role="status" aria-live="polite"></div>
+    </form>
+    <p class="checkout-note">El envío gratis aplica únicamente en Tuxtla Gutiérrez y San Cristóbal de las Casas. Al continuar, completarás tu pago de forma segura en Mercado Pago.</p>
+  </div>
+</div>
+
 <!-- Cuenta -->
 <style>
 .acc{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
@@ -539,7 +589,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   });drSizes.appendChild(b)});
   $('drOrder').addEventListener('click',function(){
     if(!drSize){$('drMsg').textContent='Primero elige una talla.';return}
-    openWA('Hola, trale. Quiero pedir la unperishable tee del DROP 001. Talla: '+drSize+'. Precio mostrado: '+money(549)+'.');
+    document.dispatchEvent(new CustomEvent('trale:checkout',{detail:{size:drSize}}));
   });
   function openDrawer(i){
     lastFocus=document.activeElement;
@@ -599,7 +649,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
     var d=DROPS[idx];
     if(d.price){
       if(!dSize){$('dMsg').textContent='Primero elige una talla.';return}
-      openWA('Hola, trale. Quiero pedir la '+d.name.toLowerCase()+' del DROP '+d.n+'. Talla: '+dSize+'. Precio mostrado: '+money(d.price)+'.');
+      document.dispatchEvent(new CustomEvent('trale:checkout',{detail:{size:dSize}}));
     }else{
       openWA('Hola, trale. Avísenme cuando salga la playera '+d.n+' (DROP '+d.n+').');
     }
@@ -623,6 +673,48 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://aihegebgwrkkjvsfnooo.supabase.co','sb_publishable_3bERpprcXKH2fiW1HkYuVg_TJtHK5CL');
 const $=id=>document.getElementById(id);
+const checkoutModal=$('checkoutModal');
+let selectedCheckoutSize='';
+function updateCheckoutTotal(){
+  const national=$('checkoutZone').value==='national';
+  $('checkoutShipping').textContent=national?'$149 MXN':'Gratis';
+  $('checkoutTotal').textContent=national?'$698 MXN':'$549 MXN';
+}
+function openCheckout(size){
+  selectedCheckoutSize=size||'';
+  $('checkoutSize').value=selectedCheckoutSize;
+  $('checkoutStatus').textContent='';
+  $('checkoutSubmit').disabled=false;
+  updateCheckoutTotal();
+  checkoutModal.classList.add('open');
+  $('checkoutEmail').focus();
+}
+function closeCheckout(){checkoutModal.classList.remove('open')}
+document.addEventListener('trale:checkout',e=>openCheckout(e.detail?.size||''));
+$('checkoutClose').addEventListener('click',closeCheckout);
+checkoutModal.addEventListener('click',e=>{if(e.target===checkoutModal)closeCheckout()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCheckout()});
+$('checkoutZone').addEventListener('change',updateCheckoutTotal);
+$('checkoutSize').addEventListener('change',e=>{selectedCheckoutSize=e.target.value});
+$('checkoutForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const size=$('checkoutSize').value;
+  const email=$('checkoutEmail').value.trim().toLowerCase();
+  const shipping_zone=$('checkoutZone').value;
+  if(!size||!email){$('checkoutStatus').textContent='Completa tu talla y correo para continuar.';return}
+  $('checkoutSubmit').disabled=true;
+  $('checkoutStatus').textContent='Preparando tu checkout seguro…';
+  const {data,error}=await supabase.functions.invoke('create-checkout-order',{body:{size,shipping_zone,email}});
+  if(error||!data?.checkout_url){
+    $('checkoutStatus').textContent='No pudimos iniciar el pago. Inténtalo de nuevo en un momento.';
+    $('checkoutSubmit').disabled=false;
+    console.error('Checkout error',error||data);
+    return;
+  }
+  window.location.assign(data.checkout_url);
+});
+updateCheckoutTotal();
+
 let authMode='login',currentSession=null;
 $('newsletterForm').addEventListener('submit',async e=>{
   e.preventDefault();
