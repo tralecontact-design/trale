@@ -585,7 +585,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   var drSizes=$('drSizes');
   SIZES.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s;b.addEventListener('click',function(){
     drSize=s;[].forEach.call(drSizes.children,function(c){c.classList.toggle('on',c===b)});
-    $('drOrder').textContent='Pedir talla '+s+' por WhatsApp';$('drMsg').textContent='';
+    $('drOrder').textContent='Comprar talla '+s';$('drMsg').textContent='';
   });drSizes.appendChild(b)});
   $('drOrder').addEventListener('click',function(){
     if(!drSize){$('drMsg').textContent='Primero elige una talla.';return}
@@ -614,7 +614,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   });dSizes.appendChild(b)});
   function updateOrder(){
     var d=DROPS[idx],btn=$('dOrder');
-    if(d.price){btn.textContent=dSize?'Pedir talla '+dSize+' por WhatsApp':'Elige una talla'}
+    if(d.price){btn.textContent=dSize?'Comprar talla '+dSize:'Elige una talla'}
     else{btn.textContent='Avísame cuando salga'}
   }
   function setView(v){
@@ -669,117 +669,55 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   refreshPrices();
 })();
 </script>
-<script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const supabase=createClient('https://aihegebgwrkkjvsfnooo.supabase.co','sb_publishable_3bERpprcXKH2fiW1HkYuVg_TJtHK5CL');
-const $=id=>document.getElementById(id);
-const checkoutModal=$('checkoutModal');
-let selectedCheckoutSize='';
-function updateCheckoutTotal(){
-  const national=$('checkoutZone').value==='national';
-  $('checkoutShipping').textContent=national?'$149 MXN':'Gratis';
-  $('checkoutTotal').textContent=national?'$698 MXN':'$549 MXN';
-}
-function openCheckout(size){
-  selectedCheckoutSize=size||'';
-  $('checkoutSize').value=selectedCheckoutSize;
-  $('checkoutStatus').textContent='';
-  $('checkoutSubmit').disabled=false;
-  updateCheckoutTotal();
-  checkoutModal.classList.add('open');
-  $('checkoutEmail').focus();
-}
-function closeCheckout(){checkoutModal.classList.remove('open')}
-document.addEventListener('trale:checkout',e=>openCheckout(e.detail?.size||''));
-$('checkoutClose').addEventListener('click',closeCheckout);
-checkoutModal.addEventListener('click',e=>{if(e.target===checkoutModal)closeCheckout()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCheckout()});
-$('checkoutZone').addEventListener('change',updateCheckoutTotal);
-$('checkoutSize').addEventListener('change',e=>{selectedCheckoutSize=e.target.value});
-$('checkoutForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const size=$('checkoutSize').value;
-  const email=$('checkoutEmail').value.trim().toLowerCase();
-  const shipping_zone=$('checkoutZone').value;
-  if(!size||!email){$('checkoutStatus').textContent='Completa tu talla y correo para continuar.';return}
-  $('checkoutSubmit').disabled=true;
-  $('checkoutStatus').textContent='Preparando tu checkout seguro…';
-  const {data,error}=await supabase.functions.invoke('create-checkout-order',{body:{size,shipping_zone,email}});
-  if(error||!data?.checkout_url){
-    $('checkoutStatus').textContent='No pudimos iniciar el pago. Inténtalo de nuevo en un momento.';
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const checkoutModal=$('checkoutModal');
+  function updateCheckoutTotal(){
+    const national=$('checkoutZone').value==='national';
+    $('checkoutShipping').textContent=national?'$149 MXN':'Gratis';
+    $('checkoutTotal').textContent=national?'$698 MXN':'$549 MXN';
+  }
+  function openCheckout(size){
+    $('checkoutSize').value=size||'';
+    $('checkoutStatus').textContent='';
     $('checkoutSubmit').disabled=false;
-    console.error('Checkout error',error||data);
-    return;
+    updateCheckoutTotal();
+    checkoutModal.classList.add('open');
+    $('checkoutEmail').focus();
   }
-  window.location.assign(data.checkout_url);
-});
-updateCheckoutTotal();
-
-let authMode='login',currentSession=null;
-$('newsletterForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!$('newsletterConsent').checked)return;
-  const email=$('newsletterEmail').value.trim().toLowerCase();
-  $('newsletterStatus').textContent='Guardando tu registro…';
-  const {error}=await supabase.from('marketing_subscribers').insert({email,consent:true,source:'website'});
-  if(error){$('newsletterStatus').textContent=error.code==='23505'?'Este correo ya está registrado. ¡Gracias!':'No pudimos completar el registro. Inténtalo de nuevo en un momento.';return}
-  $('newsletterStatus').textContent='¡Gracias! Tu correo quedó registrado.';
-  $('newsletterForm').reset();
-});
-function setMode(mode){
-  authMode=mode;
-  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===mode));
-  $('authName').hidden=mode!=='signup';
-  $('authName').required=mode==='signup';
-  $('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
-  $('authSubmit').textContent=(mode==='signup'?'Crear cuenta':'Iniciar sesión')+' →';
-  $('authStatus').textContent='';
-}
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.tab)));
-function showAccount(){
-  $('accountModal').classList.add('open');
-  if(currentSession?.user){
-    $('accountTitle').textContent='tu cuenta.';
-    $('accountIntro').textContent='Sesión iniciada como '+(currentSession.user.email||'cliente trale')+'.';
-    $('authForm').hidden=true;$('signOutBtn').hidden=false;$('authStatus').textContent='Tu sesión está activa.';
-    document.querySelector('.acc-tabs').hidden=true;
-  }else{
-    $('accountTitle').textContent='tu espacio.';
-    $('accountIntro').textContent='Crea una cuenta o inicia sesión para acceder a tu perfil.';
-    $('authForm').hidden=false;$('signOutBtn').hidden=true;$('authStatus').textContent='';
-    document.querySelector('.acc-tabs').hidden=false;
-  }
-}
-$('accountBtn').addEventListener('click',showAccount);
-$('closeModal').addEventListener('click',()=>$('accountModal').classList.remove('open'));
-$('accountModal').addEventListener('click',e=>{if(e.target===$('accountModal'))$('accountModal').classList.remove('open')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('accountModal').classList.remove('open')});
-$('authForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value;
-  $('authStatus').textContent='Procesando…';$('authSubmit').disabled=true;
-  let result;
-  if(authMode==='signup'){
-    result=await supabase.auth.signUp({email,password,options:{emailRedirectTo:'https://tralecontact-design.github.io/trale/',data:{display_name:$('authName').value.trim()}}});
-    if(!result.error&&result.data.user)$('authStatus').textContent=result.data.session?'Tu cuenta está lista.':'Revisa tu correo para confirmar tu cuenta y después inicia sesión.';
-  }else{
-    result=await supabase.auth.signInWithPassword({email,password});
-    if(!result.error&&result.data.user)$('authStatus').textContent='Sesión iniciada. ¡Bienvenido a trale!';
-  }
-  if(result?.error)$('authStatus').textContent='No se pudo completar: '+result.error.message;
-  $('authSubmit').disabled=false;
-});
-$('signOutBtn').addEventListener('click',async()=>{
-  const {error}=await supabase.auth.signOut();
-  if(error){$('authStatus').textContent='No se pudo cerrar sesión.';return}
-  $('authStatus').textContent='Sesión cerrada.';$('authForm').hidden=false;$('signOutBtn').hidden=true;document.querySelector('.acc-tabs').hidden=false;
-});
-supabase.auth.getSession().then(({data})=>{currentSession=data.session;if(currentSession?.user)$('accountBtn').textContent='Mi cuenta ✓'});
-supabase.auth.onAuthStateChange((_event,session)=>{
-  currentSession=session;
-  $('accountBtn').textContent=session?.user?'Mi cuenta ✓':'Mi cuenta';
-  if($('accountModal').classList.contains('open'))showAccount();
-});
+  function closeCheckout(){checkoutModal.classList.remove('open')}
+  document.addEventListener('trale:checkout',e=>openCheckout(e.detail?.size||''));
+  $('checkoutClose').addEventListener('click',closeCheckout);
+  checkoutModal.addEventListener('click',e=>{if(e.target===checkoutModal)closeCheckout()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCheckout()});
+  $('checkoutZone').addEventListener('change',updateCheckoutTotal);
+  $('checkoutForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const size=$('checkoutSize').value;
+    const email=$('checkoutEmail').value.trim().toLowerCase();
+    const shipping_zone=$('checkoutZone').value;
+    if(!size||!email){
+      $('checkoutStatus').textContent='Completa tu talla y correo para continuar.';
+      return;
+    }
+    const submit=$('checkoutSubmit');
+    submit.disabled=true;
+    $('checkoutStatus').textContent='Preparando tu checkout seguro…';
+    try{
+      const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+      const supabase=createClient('https://aihegebgwrkkjvsfnooo.supabase.co','sb_publishable_3bERpprcXKH2fiW1HkYuVg_TJtHK5CL');
+      const {data,error}=await supabase.functions.invoke('create-checkout-order',{body:{size,shipping_zone,email}});
+      if(error||!data?.checkout_url) throw error||new Error('La respuesta no incluyó un enlace de pago.');
+      window.location.assign(data.checkout_url);
+    }catch(error){
+      $('checkoutStatus').textContent='No pudimos iniciar el pago. Revisa tu conexión e inténtalo de nuevo.';
+      submit.disabled=false;
+      console.error('Checkout error',error);
+    }
+  });
+  updateCheckoutTotal();
+})();
 </script>
 </body>
 </html>
