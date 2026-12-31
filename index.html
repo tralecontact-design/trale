@@ -507,6 +507,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
     <div class="acc-tabs"><button type="button" class="on" data-tab="login">Iniciar sesión</button><button type="button" data-tab="signup">Crear cuenta</button></div>
     <form id="authForm">
       <input class="fld" id="authName" type="text" autocomplete="name" placeholder="Tu nombre" maxlength="60" required>
+      <input class="fld" id="authPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Número de teléfono" aria-label="Número de teléfono" maxlength="20" required>
       <input class="fld" id="authEmail" type="email" autocomplete="email" placeholder="Correo electrónico" required>
       <input class="fld" id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Contraseña (mínimo 8 caracteres)" required>
       <button class="btn" type="submit" id="authSubmit">Iniciar sesión →</button>
@@ -795,15 +796,17 @@ try{
   $('authForm').addEventListener('submit',async()=>{
     const name=$('authName').value.trim(),email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value;
     if(!name){status('Escribe tu nombre para continuar.');return}
+    const phone=$('authPhone').value.trim(),digits=phone.replace(/\D/g,'').length;
+    if(digits<10||digits>15){status('Escribe un teléfono válido, de al menos 10 dígitos.');return}
     const signup=document.querySelector('.acc-tabs [data-tab].on').dataset.tab==='signup';
     $('authSubmit').disabled=true;status('Procesando…');
     try{
       const {data,error}=signup
-        ?await supabase.auth.signUp({email,password,options:{emailRedirectTo:'https://tralecontact-design.github.io/trale/',data:{display_name:name}}})
+        ?await supabase.auth.signUp({email,password,options:{emailRedirectTo:'https://tralecontact-design.github.io/trale/',data:{display_name:name,phone_number:phone}}})
         :await supabase.auth.signInWithPassword({email,password});
       if(error)throw error;
       if(!signup){
-        const update=await supabase.auth.updateUser({data:{display_name:name}});
+        const update=await supabase.auth.updateUser({data:{display_name:name,phone_number:phone}});
         if(update.error)console.error(update.error);
       }
       status(data.session?'':'Revisa tu correo para confirmar tu cuenta y después inicia sesión.');
