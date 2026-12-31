@@ -453,7 +453,7 @@ function money(){return currentCurrency==='USD'?usdFormatter.format(priceMXN/18)
 function updateOrder(){
   $('price').textContent=money();
   $('orderBtn').disabled=!selectedSize;
-  $('orderBtn').innerHTML=selectedSize?'apartar por WhatsApp <b>→</b>':'elige una talla primero <b>→</b>';
+  $('orderBtn').innerHTML=selectedSize?'Apartar <b>→</b>':'elige una talla primero <b>→</b>';
   $('sizeStatus').textContent=selectedSize?'Talla seleccionada: '+selectedSize+'.':'Selecciona una talla para continuar.';
 }
 document.querySelectorAll('.size').forEach(btn=>btn.addEventListener('click',()=>{
