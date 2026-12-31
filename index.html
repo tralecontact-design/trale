@@ -74,7 +74,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
         <button type="button" data-cur="USD" aria-pressed="false">USD</button>
       </div>
       <button class="hd-cta" id="accountBtn" type="button">Mi cuenta</button>
-      <a class="hd-cta solid" href="#drops">Pedir</a>
+      <a class="hd-cta solid" href="#drops">Apartar</a>
     </div>
   </div>
 </header>
@@ -130,7 +130,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
     <div class="hcard">
       <div class="row"><span>Unperishable tee</span><strong data-price="549">$549 MXN</strong></div>
       <div class="row" style="color:var(--mute)"><span>Algodón pesado · Corte amplio</span><span>S–XL</span></div>
-      <a class="btn" href="#drops">Elegir talla</a>
+      <a class="btn" href="#drops">Apartar</a>
     </div>
   </div>
 </section>
@@ -191,7 +191,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
 <section class="looks-sec" id="looks">
   <div class="sec-head">
     <h2>Try the<br>look<em>.</em></h2>
-    <p>Pasa el cursor sobre un look para enfocarlo. Toca para ver la pieza, elegir talla y pedirla.</p>
+    <p>Pasa el cursor sobre un look para enfocarlo. Toca para ver la pieza, elegir talla y apartarla.</p>
   </div>
   <div class="looks" id="looks-row">
     <button class="panel" type="button" data-look="0" aria-label="Look 01, Night drive">
@@ -266,7 +266,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
     <h2>The<br>drops<em>.</em></h2>
     <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-end">
       <span class="d-count" id="dCount">01 / 05</span>
-      <p>Una pieza por drop. La 001 ya se puede pedir; las demás avisan cuando salgan. <a href="catalogo.html" style="border-bottom:1px solid currentColor">Ver catálogo</a></p>
+      <p>Una pieza por drop. La 001 ya se puede apartar; las demás avisan cuando salgan. <a href="catalogo.html" style="border-bottom:1px solid currentColor">Ver catálogo</a></p>
     </div>
   </div>
   <div class="d-grid">
@@ -300,7 +300,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
     </div>
   </div>
   <div class="thumbs" id="dThumbs" aria-label="Todas las piezas"></div>
-  <div class="note">Los diseños de las piezas 02 a 05 se revelan en su lanzamiento. Nombres y precios por confirmar.</div>
+  <div class="note">Los diseños de las piezas 02 a 05 se revelan en su lanzamiento. Nombres y rereventas por confirmar.</div>
 </section>
 
 <!-- Marca -->
@@ -318,7 +318,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
   <h2><span class="no">No seguir.</span>Definir<em>.</em></h2>
   <div>
     <span class="eyebrow">03 / Nuestra idea</span>
-    <p>trale nace para quienes construyen su propio camino. No se trata de llamar la atención, sino de tener una identidad que se reconoce sin pedir permiso. Cada drop es una nueva expresión de esa idea.</p>
+    <p>trale nace para quienes construyen su propio camino. No se trata de llamar la atención, sino de tener una identidad que se reconoce sin apartar permiso. Cada drop es una nueva expresión de esa idea.</p>
     <a class="tl" href="#contacto">Conoce trale</a>
   </div>
 </section>
@@ -382,7 +382,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
     </div>
   </div>
 </section>
-</main>
+<section class="teaser-countdown" id="reveal"><span class="eyebrow">trale / DROP 001</span><h2>LA REVELACIÓN<br>ES EL 06.01.27</h2><p>La pieza permanece oculta. Prepárate para conocerla.</p><div class="countdown-grid" aria-label="Cuenta regresiva"><div class="countdown-unit"><strong id="cdDays">00</strong><span>DÍAS</span></div><div class="countdown-unit"><strong id="cdHours">00</strong><span>HORAS</span></div><div class="countdown-unit"><strong id="cdMinutes">00</strong><span>MINUTOS</span></div><div class="countdown-unit"><strong id="cdSeconds">00</strong><span>SEGUNDOS</span></div></div></section></main>
 <footer><b>trale</b><span>Beyond the ordinary</span><span>© 2026 trale</span></footer>
 
 <!-- Cajón de la pieza -->
@@ -585,7 +585,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   var drSizes=$('drSizes');
   SIZES.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s;b.addEventListener('click',function(){
     drSize=s;[].forEach.call(drSizes.children,function(c){c.classList.toggle('on',c===b)});
-    $('drOrder').textContent='Comprar talla '+s;$('drMsg').textContent='';
+    $('drOrder').textContent='Apartar talla '+s;$('drMsg').textContent='';
   });drSizes.appendChild(b)});
   $('drOrder').addEventListener('click',function(){
     if(!drSize){$('drMsg').textContent='Primero elige una talla.';return}
@@ -614,7 +614,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   });dSizes.appendChild(b)});
   function updateOrder(){
     var d=DROPS[idx],btn=$('dOrder');
-    if(d.price){btn.textContent=dSize?'Comprar talla '+dSize:'Elige una talla'}
+    if(d.price){btn.textContent=dSize?'Apartar talla '+dSize:'Elige una talla'}
     else{btn.textContent='Avísame cuando salga'}
   }
   function setView(v){
@@ -665,7 +665,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   stage.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?idx+1:idx-1)});
   stage.addEventListener('pointercancel',function(){sx=null});
   drawDrop(0,false);setView('front');
-  /* el cajón y las tarjetas muestran el precio de la 001 desde el inicio */
+  /* el cajón y las tarjetas muestran el rereventa de la 001 desde el inicio */
   refreshPrices();
 })();
 </script>
@@ -719,5 +719,25 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   updateCheckoutTotal();
 })();
 </script>
-</body>
+<style>
+/* DROP 001 — teaser pixelado hasta el reveal */
+.hero .tee-wrap img,.looks-sec .panel img,.d-tee img,.thumb img,.drawer img,.dr-img img {image-rendering:pixelated;filter:blur(9px) contrast(1.35) saturate(.65)!important;transform:scale(1.08)}
+.tee-wrap,.panel,.d-stage,.dr-img{overflow:hidden}
+.teaser-countdown{padding:38px var(--gutter);background:#171715;color:#f4f2ed;text-align:center}.teaser-countdown .eyebrow{color:#c9bda9}.teaser-countdown h2{font-size:clamp(32px,6vw,70px);letter-spacing:-.07em;margin:12px 0}.countdown-grid{display:flex;justify-content:center;gap:clamp(14px,4vw,48px);margin:24px auto 0}.countdown-unit strong{display:block;font-size:clamp(30px,6vw,58px);font-variant-numeric:tabular-nums}.countdown-unit span{font-size:9px;letter-spacing:.2em;color:#c9bda9}
+</style><script>
+(function(){
+ const target=new Date('2027-01-06T00:00:00-06:00').getTime();
+ const ids=['cdDays','cdHours','cdMinutes','cdSeconds'];
+ function tick(){
+  let ms=Math.max(0,target-Date.now()),v=[Math.floor(ms/86400000),Math.floor(ms/3600000)%24,Math.floor(ms/60000)%60,Math.floor(ms/1000)%60];
+  ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=String(v[i]).padStart(2,'0')});
+  if(ms===0){const h=document.querySelector('.teaser-countdown h2');if(h)h.textContent='DROP 001 / REVELADO';}
+ }
+ tick();setInterval(tick,1000);
+ document.querySelectorAll('button,a').forEach(el=>{
+   const t=(el.textContent||'').trim().toLowerCase();
+   if(/comprar|pedir|elegir talla|elige una talla/.test(t))el.textContent='Apartar';
+ });
+})();
+</script></body>
 </html>
