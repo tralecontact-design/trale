@@ -748,7 +748,26 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
    if(/comprar|pedir|elegir talla|elige una talla/.test(t))el.textContent='Apartar';
  });
 })();
-  $('accountBtn').addEventListener('click',function(){openAccount()});
-  $('heroAccountSignup')?.addEventListener('click',function(e){e.preventDefault();openAccount();var tab=document.querySelector('[data-tab="signup"]');if(tab)tab.click()});
+  (function(){
+    var modal=document.getElementById('accountModal');
+    var open=function(mode){
+      modal.classList.add('open');
+      if(mode){
+        document.querySelectorAll('.acc-tabs [data-tab]').forEach(function(tab){
+          var active=tab.dataset.tab===mode;tab.classList.toggle('on',active);
+        });
+        var name=document.getElementById('authName'),submit=document.getElementById('authSubmit'),pass=document.getElementById('authPassword');
+        name.hidden=mode!=='signup';name.required=mode==='signup';
+        pass.autocomplete=mode==='signup'?'new-password':'current-password';
+        submit.textContent=mode==='signup'?'Crear cuenta →':'Iniciar sesión →';
+        document.getElementById('accountIntro').textContent=mode==='signup'?'Crea tu cuenta para recibir noticias del lanzamiento de la playera.':'Inicia sesión para acceder a tu cuenta trale.';
+      }
+    };
+    document.getElementById('accountBtn').addEventListener('click',function(){open('login')});
+    document.getElementById('heroAccountSignup').addEventListener('click',function(e){e.preventDefault();open('signup')});
+    document.getElementById('closeModal').addEventListener('click',function(){modal.classList.remove('open')});
+    modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
+    document.querySelectorAll('.acc-tabs [data-tab]').forEach(function(tab){tab.addEventListener('click',function(){open(tab.dataset.tab)})});
+  })();
 </script></body>
 </html>
