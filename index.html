@@ -734,6 +734,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
   if(ms===0){const h=document.querySelector('.teaser-countdown h2');if(h)h.textContent='DROP 001 / REVELADO';}
  }
  tick();setInterval(tick,1000);
+ document.addEventListener('trale:checkout',function(e){e.stopImmediatePropagation();const size=e.detail&&e.detail.size?e.detail.size:'';const msg='Hola, trale. Quiero apartar la Unperishable Tee del Drop 001. Talla: '+(size||'por confirmar')+'.';window.open('https://wa.me/525646463435?text='+encodeURIComponent(msg),'_blank','noopener');},true);
  document.querySelectorAll('button,a').forEach(el=>{
    const t=(el.textContent||'').trim().toLowerCase();
    if(/comprar|pedir|elegir talla|elige una talla/.test(t))el.textContent='Apartar';
