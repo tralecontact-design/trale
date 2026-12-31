@@ -81,7 +81,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
 
 <!-- Hero -->
 <style>
-.hero{position:relative;overflow:hidden;background:var(--ink);min-height:min(800px,calc(100svh - 100px));display:flex;flex-direction:column}
+.hero-reveal{position:relative;z-index:4;margin:14px var(--gutter) 0;padding:12px 15px;border:1px solid #4a302d;background:rgba(18,15,14,.72);display:flex;justify-content:space-between;align-items:center;gap:12px}.hero-reveal>div:first-child{display:flex;flex-direction:column;gap:4px}.hero-reveal span{font-size:9px;letter-spacing:.18em;color:var(--red)}.hero-reveal strong{font-size:8px;letter-spacing:.2em;color:#9d958b}.hero-clock{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}.hero-clock b{font-size:clamp(18px,2.5vw,27px);letter-spacing:-.06em}.hero-clock small{font-size:7px;letter-spacing:.1em;color:#aaa39a;margin-right:7px}@media(max-width:600px){.hero-reveal{align-items:flex-start;flex-direction:column}.hero-clock{width:100%;justify-content:space-between}.hero-clock b{font-size:23px}.hero-clock small{margin-right:0}}.hero{position:relative;overflow:hidden;background:var(--ink);min-height:min(800px,calc(100svh - 100px));display:flex;flex-direction:column}
 .glow{position:absolute;left:50%;top:46%;width:min(1100px,150vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(228,38,26,.62),rgba(228,38,26,.18) 55%,rgba(228,38,26,0) 72%);pointer-events:none}
 .ghost{position:absolute;left:50%;top:44%;white-space:nowrap;font-weight:900;letter-spacing:-.09em;line-height:.8;font-size:clamp(84px,19.5vw,330px);color:transparent;-webkit-text-stroke:1px rgba(244,239,230,.22);transform:translate(-50%,-50%);pointer-events:none;user-select:none;will-change:transform}
 .hero-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px var(--gutter) 0}
@@ -115,6 +115,10 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
   <div class="hero-top">
     <span class="eyebrow" style="color:#cfc9bf">Drop 001 / Primera edición</span>
     <button class="flipbtn" id="flipBtn" type="button" aria-label="Voltear la playera">Ver <b id="flipLabel">frente</b> <span aria-hidden="true">↻</span></button>
+  </div>
+  <div class="hero-reveal">
+    <div><span>LA REVELACIÓN ES EL 06.01.27</span><strong>FALTAN</strong></div>
+    <div class="hero-clock"><b id="cdDays">00</b><small>DÍAS</small><b id="cdHours">00</b><small>HRS</small><b id="cdMinutes">00</b><small>MIN</small><b id="cdSeconds">00</b><small>SEG</small></div>
   </div>
   <div class="stage">
     <div class="tee-wrap" id="tee">
@@ -337,7 +341,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
 .nl-form button:hover{color:var(--red)}
 .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:11px;line-height:1.6;color:#9a9489}
 .consent input{margin-top:3px;accent-color:var(--red)}
-.nl-status{font-size:11px;letter-spacing:.06em;color:var(--bone);min-height:18px;margin-top:12px}
+.account-launch{display:inline-block;margin-top:18px;padding:12px 0;border-bottom:1px solid var(--red);font-size:10px;letter-spacing:.13em;color:var(--bone);line-height:1.6}.account-launch:hover{color:var(--red)}.nl-status{font-size:11px;letter-spacing:.06em;color:var(--bone);min-height:18px;margin-top:12px}
 @media(max-width:820px){.novedades{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="novedades" id="novedades">
@@ -345,6 +349,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
     <span class="eyebrow">04 / Acceso</span>
     <h2 style="margin-top:16px">The next<br>drop starts<br>here<em>.</em></h2>
     <p>Deja tu correo para recibir noticias de próximos drops y lanzamientos.</p>
+    <a href="#" class="account-launch" id="heroAccountSignup">INICIA SESIÓN O CREA TU CUENTA PARA RECIBIR EL AVISO DEL LANZAMIENTO ↗</a>
   </div>
   <form id="newsletterForm">
     <div class="nl-form"><input id="newsletterEmail" type="email" autocomplete="email" placeholder="Tu correo electrónico" aria-label="Tu correo electrónico" required><button type="submit">Unirme →</button></div>
@@ -382,7 +387,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
     </div>
   </div>
 </section>
-<section class="teaser-countdown" id="reveal"><span class="eyebrow">trale / DROP 001</span><h2>LA REVELACIÓN<br>ES EL 06.01.27</h2><p>La pieza permanece oculta. Prepárate para conocerla.</p><div class="countdown-grid" aria-label="Cuenta regresiva"><div class="countdown-unit"><strong id="cdDays">00</strong><span>DÍAS</span></div><div class="countdown-unit"><strong id="cdHours">00</strong><span>HORAS</span></div><div class="countdown-unit"><strong id="cdMinutes">00</strong><span>MINUTOS</span></div><div class="countdown-unit"><strong id="cdSeconds">00</strong><span>SEGUNDOS</span></div></div></section></main>
+</main>
 <footer><b>trale</b><span>Beyond the ordinary</span><span>© 2026 trale</span></footer>
 
 <!-- Cajón de la pieza -->
@@ -721,9 +726,12 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
 </script>
 <style>
 /* DROP 001 — teaser pixelado hasta el reveal */
-.hero .tee-wrap img,.looks-sec .panel img,.d-tee img,.thumb img,.drawer img,.dr-img img {image-rendering:pixelated;filter:blur(9px) contrast(1.35) saturate(.65)!important;transform:scale(1.08)}
+.looks-sec .panel img,.d-tee img,.thumb img,.drawer img,.dr-img img {image-rendering:auto;filter:blur(2.2px) contrast(1.08) saturate(.82)!important;transform:scale(1.025)}
+.tee-wrap img{filter:none!important;image-rendering:auto;transform:none!important}
+.piece-image img{filter:blur(3px) contrast(1.12) saturate(.8)!important;image-rendering:auto;transform:scale(1.025)}
+.piece-image:after{background:repeating-linear-gradient(0deg,#1111 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,#1111 0 1px,transparent 1px 10px);opacity:.28}
 .tee-wrap,.panel,.d-stage,.dr-img{overflow:hidden}
-.teaser-countdown{padding:38px var(--gutter);background:#171715;color:#f4f2ed;text-align:center}.teaser-countdown .eyebrow{color:#c9bda9}.teaser-countdown h2{font-size:clamp(32px,6vw,70px);letter-spacing:-.07em;margin:12px 0}.countdown-grid{display:flex;justify-content:center;gap:clamp(14px,4vw,48px);margin:24px auto 0}.countdown-unit strong{display:block;font-size:clamp(30px,6vw,58px);font-variant-numeric:tabular-nums}.countdown-unit span{font-size:9px;letter-spacing:.2em;color:#c9bda9}
+.teaser-countdown{padding:38px var(--gutter);background:#171715;color:#f4f2ed;text-align:center;display:none}.teaser-countdown .eyebrow{color:#c9bda9}.teaser-countdown h2{font-size:clamp(32px,6vw,70px);letter-spacing:-.07em;margin:12px 0}.countdown-grid{display:flex;justify-content:center;gap:clamp(14px,4vw,48px);margin:24px auto 0}.countdown-unit strong{display:block;font-size:clamp(30px,6vw,58px);font-variant-numeric:tabular-nums}.countdown-unit span{font-size:9px;letter-spacing:.2em;color:#c9bda9}
 </style><script>
 (function(){
  const target=new Date('2027-01-06T00:00:00-06:00').getTime();
@@ -740,5 +748,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
    if(/comprar|pedir|elegir talla|elige una talla/.test(t))el.textContent='Apartar';
  });
 })();
+  $('accountBtn').addEventListener('click',function(){openAccount()});
+  $('heroAccountSignup')?.addEventListener('click',function(e){e.preventDefault();openAccount();var tab=document.querySelector('[data-tab="signup"]');if(tab)tab.click()});
 </script></body>
 </html>
