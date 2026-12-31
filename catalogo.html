@@ -415,7 +415,7 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
           <span class="eyebrow">DROP 001 · PIEZA 001</span>
           <h3 id="purchaseTitle">UNPERISHABLE<br>TEE.</h3>
           <p>La primera pieza de trale. Elige tu talla y continúa tu pedido directamente por WhatsApp.</p>
-          <div class="product-meta"><span>PRECIO</span><strong class="price" id="price">$549 MXN</strong></div>
+          <div class="product-meta"><span>REVENTA</span><strong class="price" id="price">$549 MXN</strong></div>
           <div class="size-label">SELECCIONA TU TALLA</div>
           <div class="sizes" role="group" aria-label="Selecciona tu talla"><button class="size" type="button" data-size="S">S</button><button class="size" type="button" data-size="M">M</button><button class="size" type="button" data-size="L">L</button><button class="size" type="button" data-size="XL">XL</button></div>
           <button class="cta" id="orderBtn" type="button" disabled>SELECCIONA UNA TALLA</button>
@@ -435,7 +435,7 @@ footer .logo{font-size:28px;font-weight:900;color:#111;letter-spacing:-.1em}
     <span class="eyebrow">05 / CONTACTO</span><h2>LET'S TALK.</h2><p>¿Tienes alguna duda sobre la pieza, tallas o próximos lanzamientos?</p>
     <div class="social"><a href="https://www.instagram.com/trale.official/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="mailto:trale.contact@gmail.com?subject=Contacto%20trale">CORREO ↗</a><a href="https://wa.me/525646463435" target="_blank" rel="noopener noreferrer">WHATSAPP ↗</a></div>
   </section>
-</main>
+<section class="teaser-countdown" id="reveal"><span class="eyebrow">trale / DROP 001</span><h2>LA REVELACIÓN<br>ES EL 06.01.27</h2><p>La pieza permanece oculta. Prepárate para conocerla.</p><div class="countdown-grid" aria-label="Cuenta regresiva"><div class="countdown-unit"><strong id="cdDays">00</strong><span>DÍAS</span></div><div class="countdown-unit"><strong id="cdHours">00</strong><span>HORAS</span></div><div class="countdown-unit"><strong id="cdMinutes">00</strong><span>MINUTOS</span></div><div class="countdown-unit"><strong id="cdSeconds">00</strong><span>SEGUNDOS</span></div></div></section></main>
 <footer><span class="logo">trale</span><span>beyond the ordinary</span><span>© 2026 trale</span></footer>
 <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><div class="modal-card"><button class="close" id="closeModal" type="button" aria-label="Cerrar">×</button><span class="eyebrow">trale / account</span><h2 id="accountTitle">tu espacio.</h2><p id="accountIntro">Crea una cuenta o inicia sesión para acceder a tu perfil.</p><div class="tabs"><button type="button" class="active" data-tab="login">iniciar sesión</button><button type="button" data-tab="signup">crear cuenta</button></div><form id="authForm"><input class="field" id="authName" type="text" autocomplete="name" placeholder="tu nombre" hidden><input class="field" id="authEmail" type="email" autocomplete="email" placeholder="correo electrónico" required><input class="field" id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="contraseña (mínimo 8 caracteres)" required><button class="cta" type="submit" id="authSubmit">iniciar sesión <b>→</b></button></form><button class="cta" id="signOutBtn" type="button" hidden>cerrar sesión →</button><div class="modal-status" id="authStatus" role="status" aria-live="polite"></div></div></div>
 <script type="module">
@@ -453,7 +453,7 @@ function money(){return currentCurrency==='USD'?usdFormatter.format(priceMXN/18)
 function updateOrder(){
   $('price').textContent=money();
   $('orderBtn').disabled=!selectedSize;
-  $('orderBtn').innerHTML=selectedSize?'pedir por WhatsApp <b>→</b>':'elige una talla primero <b>→</b>';
+  $('orderBtn').innerHTML=selectedSize?'apartar por WhatsApp <b>→</b>':'elige una talla primero <b>→</b>';
   $('sizeStatus').textContent=selectedSize?'Talla seleccionada: '+selectedSize+'.':'Selecciona una talla para continuar.';
 }
 document.querySelectorAll('.size').forEach(btn=>btn.addEventListener('click',()=>{
@@ -464,7 +464,7 @@ document.querySelectorAll('.size').forEach(btn=>btn.addEventListener('click',()=
 document.querySelectorAll('[data-currency]').forEach(btn=>btn.addEventListener('click',()=>{currentCurrency=btn.dataset.currency;document.querySelectorAll('[data-currency]').forEach(option=>{const active=option.dataset.currency===currentCurrency;option.classList.toggle('active',active);option.setAttribute('aria-pressed',String(active));});updateOrder();}));
 $('orderBtn').addEventListener('click',()=>{
   if(!selectedSize){$('sizeStatus').textContent='Primero selecciona una talla.';return}
-  const msg='Hola, trale. Quiero pedir la unperishable tee del DROP 001. Talla: '+selectedSize+'. Precio mostrado: '+money()+'.';
+  const msg='Hola, trale. Quiero apartar la unperishable tee del DROP 001. Talla: '+selectedSize+'. Rereventa mostrado: '+money()+'.';
   window.open('https://wa.me/525646463435?text='+encodeURIComponent(msg),'_blank','noopener');
 });
 updateOrder();
@@ -538,7 +538,32 @@ supabase.auth.onAuthStateChange((_event,session)=>{
   if($('accountModal').classList.contains('open'))showAccount();
 });
 </script>
-</body>
+<style>
+/* DROP 001 — teaser pixelado hasta el reveal */
+.piece-available .piece-image-pair img,
+.purchase-images img,
+.campaign-hero .hero-image img,
+.product-photo img,
+.gallery img { image-rendering:pixelated; filter:blur(9px) contrast(1.35) saturate(.65)!important; transform:scale(1.07); }
+.piece-available .piece-image-pair,.purchase-images,.hero-image { position:relative; overflow:hidden; }
+.piece-available .piece-image-pair:after,.purchase-images:after,.hero-image:after {content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#1111 0 3px,transparent 3px 7px),repeating-linear-gradient(90deg,#1111 0 3px,transparent 3px 7px);mix-blend-mode:multiply}
+.teaser-countdown{padding:38px 7vw;background:#171715;color:#f7f7f5;text-align:center}.teaser-countdown .eyebrow{color:#c9bda9}.teaser-countdown h2{font-size:clamp(32px,6vw,70px);letter-spacing:-.07em;margin:12px 0}.countdown-grid{display:flex;justify-content:center;gap:clamp(14px,4vw,48px);margin:24px auto 0}.countdown-unit strong{display:block;font-size:clamp(30px,6vw,58px);font-variant-numeric:tabular-nums}.countdown-unit span{font-size:9px;letter-spacing:.2em;color:#c9bda9}
+</style><script>
+(function(){
+ const target=new Date('2027-01-06T00:00:00-06:00').getTime();
+ const ids=['cdDays','cdHours','cdMinutes','cdSeconds'];
+ function tick(){
+  let ms=Math.max(0,target-Date.now()),v=[Math.floor(ms/86400000),Math.floor(ms/3600000)%24,Math.floor(ms/60000)%60,Math.floor(ms/1000)%60];
+  ids.forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=String(v[i]).padStart(2,'0')});
+  if(ms===0){const h=document.querySelector('.teaser-countdown h2');if(h)h.textContent='DROP 001 / REVELADO';}
+ }
+ tick();setInterval(tick,1000);
+ document.querySelectorAll('button,a').forEach(el=>{
+   const t=(el.textContent||'').trim().toLowerCase();
+   if(/comprar|pedir|elegir talla|elige una talla/.test(t))el.textContent='Apartar';
+ });
+})();
+</script></body>
 </html>
 
 <style>
