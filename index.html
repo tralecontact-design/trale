@@ -506,7 +506,7 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
     <p id="accountIntro">Crea una cuenta o inicia sesión para acceder a tu perfil.</p>
     <div class="acc-tabs"><button type="button" class="on" data-tab="login">Iniciar sesión</button><button type="button" data-tab="signup">Crear cuenta</button></div>
     <form id="authForm">
-      <input class="fld" id="authName" type="text" autocomplete="name" placeholder="Tu nombre" hidden>
+      <input class="fld" id="authName" type="text" autocomplete="name" placeholder="Tu nombre" maxlength="60" required>
       <input class="fld" id="authEmail" type="email" autocomplete="email" placeholder="Correo electrónico" required>
       <input class="fld" id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Contraseña (mínimo 8 caracteres)" required>
       <button class="btn" type="submit" id="authSubmit">Iniciar sesión →</button>
@@ -758,9 +758,8 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
         document.querySelectorAll('.acc-tabs [data-tab]').forEach(function(tab){
           var active=tab.dataset.tab===mode;tab.classList.toggle('on',active);
         });
-        var name=document.getElementById('authName'),submit=document.getElementById('authSubmit'),pass=document.getElementById('authPassword');
-        name.hidden=mode!=='signup';name.required=mode==='signup';
-        pass.autocomplete=mode==='signup'?'new-password':'current-password';
+        var submit=document.getElementById('authSubmit'),pass=document.getElementById('authPassword');
+                pass.autocomplete=mode==='signup'?'new-password':'current-password';
         submit.textContent=mode==='signup'?'Crear cuenta →':'Iniciar sesión →';
         document.getElementById('accountIntro').textContent=mode==='signup'?'Crea tu cuenta para recibir noticias del lanzamiento de la playera.':'Inicia sesión para acceder a tu cuenta trale.';
       }
@@ -771,7 +770,65 @@ footer b{font-weight:900;letter-spacing:-.1em;font-size:22px;color:var(--bone);t
     modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
     document.querySelectorAll('.acc-tabs [data-tab]').forEach(function(tab){tab.addEventListener('click',function(){open(tab.dataset.tab)})});
   })();
-</script></body>
+</script>
+<script type="module">
+const $=id=>document.getElementById(id);
+const status=(t,id='authStatus')=>{$(id).textContent=t};
+/* se detiene el envío normal aunque Supabase todavía no cargue */
+['authForm','newsletterForm'].forEach(id=>$(id).addEventListener('submit',e=>e.preventDefault()));
+try{
+  const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+  const supabase=createClient('https://aihegebgwrkkjvsfnooo.supabase.co','sb_publishable_3bERpprcXKH2fiW1HkYuVg_TJtHK5CL');
+  let user=null;
+  function paint(){
+    const name=(user?.user_metadata?.display_name||'').trim();
+    const first=name.split(/\s+/)[0];
+    $('accountBtn').textContent=user?(first?'¡Hola, '+first+'!':'¡Hola!'):'Mi cuenta';
+    $('accountTitle').textContent=user?(first?'¡hola, '+first+'!':'¡hola!'):'tu espacio.';
+    $('accountIntro').textContent=user?'Sesión iniciada como '+user.email+'.':'Crea una cuenta o inicia sesión para acceder a tu perfil.';
+    $('authForm').hidden=!!user;
+    document.querySelector('.acc-tabs').style.display=user?'none':'';
+    $('signOutBtn').hidden=!user;
+  }
+  supabase.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;paint()});
+  ['accountBtn','heroAccountSignup'].forEach(id=>$(id).addEventListener('click',()=>{status('');if(user)paint()}));
+  $('authForm').addEventListener('submit',async()=>{
+    const name=$('authName').value.trim(),email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value;
+    if(!name){status('Escribe tu nombre para continuar.');return}
+    const signup=document.querySelector('.acc-tabs [data-tab].on').dataset.tab==='signup';
+    $('authSubmit').disabled=true;status('Procesando…');
+    try{
+      const {data,error}=signup
+        ?await supabase.auth.signUp({email,password,options:{emailRedirectTo:'https://tralecontact-design.github.io/trale/',data:{display_name:name}}})
+        :await supabase.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      if(!signup){
+        const update=await supabase.auth.updateUser({data:{display_name:name}});
+        if(update.error)console.error(update.error);
+      }
+      status(data.session?'':'Revisa tu correo para confirmar tu cuenta y después inicia sesión.');
+      if(data.session)$('authForm').reset();
+    }catch(error){status('No se pudo completar: '+error.message)}
+    $('authSubmit').disabled=false;
+  });
+  $('signOutBtn').addEventListener('click',async()=>{
+    const {error}=await supabase.auth.signOut();
+    status(error?'No se pudo cerrar sesión.':'Sesión cerrada.');
+  });
+  $('newsletterForm').addEventListener('submit',async()=>{
+    if(!$('newsletterConsent').checked)return;
+    const email=$('newsletterEmail').value.trim().toLowerCase();
+    status('Guardando tu registro…','newsletterStatus');
+    const {error}=await supabase.from('marketing_subscribers').insert({email,consent:true,source:'website'});
+    if(error){status(error.code==='23505'?'Este correo ya está registrado. ¡Gracias!':'No pudimos completar el registro. Inténtalo de nuevo.','newsletterStatus');return}
+    status('¡Gracias! Tu correo quedó registrado.','newsletterStatus');$('newsletterForm').reset();
+  });
+}catch(error){
+  console.error(error);
+  status('No pudimos conectar. Recarga la página e inténtalo de nuevo.');
+}
+</script>
+</body>
 </html>
 
 <style id="drop001-revealed-visuals">
